@@ -4,3 +4,6 @@
 *.mk
 *.user
 *.d
+.cache/
+
+compile_commands.json
