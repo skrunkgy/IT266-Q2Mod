@@ -1057,6 +1057,12 @@ Weapon_RocketLauncher_Fire(edict_t *ent)
 	P_ProjectSource(ent, offset, forward, right, start);
 	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
 
+	forward[2] += 0.1;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	forward[2] -= 0.2;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
 	/* send muzzle flash */
 	gi.WriteByte(svc_muzzleflash);
 	gi.WriteShort(ent - g_edicts);

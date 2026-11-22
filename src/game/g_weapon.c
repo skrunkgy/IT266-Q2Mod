@@ -827,6 +827,16 @@ rocket_touch(edict_t *ent, edict_t *other, const cplane_t *plane, const csurface
 }
 
 void
+ANDREW_ROCKET(edict_t* self)
+{
+	gi.WriteByte(svc_temp_entity);
+	gi.WriteByte(TE_ROCKET_EXPLOSION);
+	gi.WritePosition(self->s.origin);
+	gi.multicast(self->s.origin, MULTICAST_PHS);
+	G_FreeEdict(self);
+}
+
+void
 fire_rocket(edict_t *self, vec3_t start, vec3_t dir, int damage,
 		int speed, float damage_radius, int radius_damage)
 {
@@ -851,8 +861,11 @@ fire_rocket(edict_t *self, vec3_t start, vec3_t dir, int damage,
 	rocket->s.modelindex = gi.modelindex("models/objects/rocket/tris.md2");
 	rocket->owner = self;
 	rocket->touch = rocket_touch;
-	rocket->nextthink = level.time + 8000 / speed;
-	rocket->think = G_FreeEdict;
+
+	// seems to self destruct after moving 8000 quake units haha
+	rocket->nextthink = level.time + 500.f / speed;
+	rocket->think = ANDREW_ROCKET;
+
 	rocket->dmg = damage;
 	rocket->radius_dmg = radius_damage;
 	rocket->dmg_radius = damage_radius;
