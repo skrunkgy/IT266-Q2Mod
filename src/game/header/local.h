@@ -994,7 +994,23 @@ struct gclient_s
 	float respawn_time; /* can respawn when time > this */
 
 	edict_t *chase_target; /* player we are chasing */
-	qboolean update_chase; /* need to update chase info? */
+	qboolean update_chase; /* need to update chase info? */ 
+
+	// andrew: add player garbage here?
+	int points;
+	
+	// anonymous shit magic
+	union {
+		struct
+		{
+			int perk1 :1;
+			int perk2 :1;
+			int perk3 :1;
+			int perk4 :1;
+			int perk5 :1;
+		};
+		char perkbits;
+	};
 };
 
 struct edict_s
