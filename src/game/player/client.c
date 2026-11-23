@@ -1766,6 +1766,9 @@ ClientBegin(edict_t *ent)
 		return;
 	}
 
+	// andrew: print our welcome screen
+	gi.centerprintf(ent, "Hello, welcome to Sick Ass Wizard mod!\n\nPress F1 for the help screen.\n\nHave Fun!\n");
+
 	ent->client = game.clients + (ent - g_edicts - 1);
 
 	if (deathmatch->value)
