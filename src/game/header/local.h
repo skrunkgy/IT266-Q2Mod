@@ -1152,8 +1152,7 @@ struct edict_s
 	monsterinfo_t monsterinfo;
 
 	// andrew: slot in zombie flag
-	#define SAW_ZMFLAG
-	#include "../saw/garbage.h"
+	qboolean zombie_fl;
 };
 
 /*

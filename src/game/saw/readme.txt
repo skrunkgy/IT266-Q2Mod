@@ -14,18 +14,7 @@ These will hold custom strings in case I ever want to change them. They will jus
 
 A common thing in this codebase is using include directives to substitute code. For example, my g_spawn.c doesn't hold the item definitions DIRECTLY but rather in another header file. I may do something similar like this, just to keep everything together.
 
-Some stuff doesn't really need a whole file, like a simple integer to hold the round or something, so we combine the smaller stuff into one file. For example:
-
-#define SAW_ZMFLAG
-#include "../saw/garbage.h"
-
-... and garbage.h holds
-
-#ifdef SAW_ZMFLAG
-int zombie: 1;
-#undef SAW_ZMFLAG
-#endif
-
+Some stuff doesn't need a whole file, like an integer to hole a flag or round number. These will just be slapped on.
 
 ### For any further questioning of my methods please email me @ aas325@njit.edu
 

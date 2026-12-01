@@ -1,5 +1,4 @@
 // Additional data for the gclient_s to support SAW mod
-// clangd should also not bitch about this unless we use idtech slop types
 
 int points;
 
