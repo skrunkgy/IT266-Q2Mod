@@ -338,7 +338,7 @@ typedef struct
 
 	int power_cubes; /* ugly necessity for coop */
 
-	// andrew: we could also put round number here?
+	// andrew: round number here, realistic
 	int round;
 
 } level_locals_t;

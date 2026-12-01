@@ -10,6 +10,10 @@ These two files will hold the prototypes and definitions of functions that will 
 
 These will hold custom strings in case I ever want to change them. They will just be string literals, thats all. Literally.
 
+## HUD.H
+
+This holds a defined function for drawing the hud. Silly preprocessor shit, feel free to interogate me.
+
 ## STRUCTS
 
 A common thing in this codebase is using include directives to substitute code. For example, my g_spawn.c doesn't hold the item definitions DIRECTLY but rather in another header file. I may do something similar like this, just to keep everything together.
@@ -17,4 +21,3 @@ A common thing in this codebase is using include directives to substitute code. 
 Some stuff doesn't need a whole file, like an integer to hole a flag or round number. These will just be slapped on.
 
 ### For any further questioning of my methods please email me @ aas325@njit.edu
-

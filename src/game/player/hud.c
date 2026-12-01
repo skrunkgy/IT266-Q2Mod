@@ -391,19 +391,19 @@ HelpComputerMessage(edict_t *ent)
 void
 InventoryMessage(edict_t *ent)
 {
-        int i;
+	int i;
 
-        if (!ent)
-        {
-                return;
-        }
+	if (!ent)
+	{
+		return;
+	}
 
-        gi.WriteByte(svc_inventory);
+	gi.WriteByte(svc_inventory);
 
-        for (i = 0; i < MAX_ITEMS; i++)
-        {
-                gi.WriteShort(ent->client->pers.inventory[i]);
-        }
+	for (i = 0; i < MAX_ITEMS; i++)
+	{
+		gi.WriteShort(ent->client->pers.inventory[i]);
+	}
 }
 
 
