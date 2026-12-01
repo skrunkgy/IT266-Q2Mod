@@ -337,6 +337,10 @@ typedef struct
 	int body_que; /* dead bodies */
 
 	int power_cubes; /* ugly necessity for coop */
+
+	// andrew: we could also put round number here?
+	int round;
+
 } level_locals_t;
 
 /* spawn_temp_t is only used to hold entity field values that
@@ -996,26 +1000,14 @@ struct gclient_s
 	edict_t *chase_target; /* player we are chasing */
 	qboolean update_chase; /* need to update chase info? */ 
 
-	// andrew: add player garbage here?
-	int points;
-	
-	// anonymous shit magic
-	union {
-		struct
-		{
-			int perk1 :1;
-			int perk2 :1;
-			int perk3 :1;
-			int perk4 :1;
-			int perk5 :1;
-		};
-		char perkbits;
-	};
+	// andrew: append player stuff for SAW mod
+	#include "../saw/player_s.h"
 };
 
 struct edict_s
 {
 	entity_state_t s;
+	// andrew: should be ok to modify the struct, since its a pointer
 	struct gclient_s *client; /* NULL if not a player
 							     the server expects the first part
 							     of gclient_s to be a player_state_t
@@ -1158,6 +1150,10 @@ struct edict_s
 	/* common data blocks */
 	moveinfo_t moveinfo;
 	monsterinfo_t monsterinfo;
+
+	// andrew: slot in zombie flag
+	#define SAW_ZMFLAG
+	#include "../saw/garbage.h"
 };
 
 /*

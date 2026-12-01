@@ -395,6 +395,8 @@ set(Game-Source
 	${GAME_SRC_DIR}/player/view.c
 	${GAME_SRC_DIR}/player/weapon.c
 	${GAME_SRC_DIR}/savegame/savegame.c
+	# andrew: it is suggested to use the makefile, but for tidyness we update this too
+	${GAME_SRC_DIR}/saw/*.c
 	)
 
 set(Game-Header

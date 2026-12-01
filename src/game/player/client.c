@@ -27,6 +27,8 @@
 #include "../header/local.h"
 #include "../monster/misc/player.h"
 
+#include "../saw/texts.h"
+
 void ClientUserinfoChanged(edict_t *ent, char *userinfo);
 void SP_misc_teleporter_dest(edict_t *ent);
 
@@ -1765,9 +1767,9 @@ ClientBegin(edict_t *ent)
 	{
 		return;
 	}
-
+	
 	// andrew: print our welcome screen
-	gi.centerprintf(ent, "Hello, welcome to Sick Ass Wizard mod!\n\nPress F1 for the help screen.\n\nHave Fun!\n");
+	gi.centerprintf(ent, SAW_WELCOME);
 
 	ent->client = game.clients + (ent - g_edicts - 1);
 

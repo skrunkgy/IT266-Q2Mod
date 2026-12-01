@@ -996,8 +996,9 @@ GAME_OBJS_ = \
 	src/game/player/trail.o \
 	src/game/player/view.o \
 	src/game/player/weapon.o \
-	src/game/savegame/savegame.o
-
+	src/game/savegame/savegame.o \
+	src/game/saw/*.o # andrew: all object files have a .c counter part
+	
 # ----------
 
 # Used by the client

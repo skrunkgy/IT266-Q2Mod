@@ -28,6 +28,9 @@
 #include "../monster/misc/player.h"
 #include <limits.h>
 
+// andrew: test saw
+#include "../saw/hijack.h"
+
 #define PLAYER_NOISE_SELF 0
 #define PLAYER_NOISE_IMPACT 1
 
@@ -1099,6 +1102,9 @@ Blaster_Fire(edict_t *ent, vec3_t g_offset, int damage,
 	{
 		return;
 	}
+
+	// andrew: testing
+	saw_test();
 
 	if (is_quad)
 	{
