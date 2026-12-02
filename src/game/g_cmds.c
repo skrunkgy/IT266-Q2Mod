@@ -27,6 +27,8 @@
 #include "header/local.h"
 #include "monster/misc/player.h"
 
+#include "saw/hijack.h"
+
 static char *
 ClientTeam(const edict_t *ent, char* value, size_t val_len)
 {
@@ -2056,6 +2058,10 @@ ClientCommand(edict_t *ent)
 	}
 	else /* anything that doesn't match a command will be a chat */
 	{
-		Cmd_Say_f(ent, false, true);
+		// andrew: check our cmds first, otherwise we let this go
+		if (!saw_cmds(ent))
+		{
+			Cmd_Say_f(ent, false, true);
+		}
 	}
 }

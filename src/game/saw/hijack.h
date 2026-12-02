@@ -3,8 +3,9 @@
 
 #include "../header/local.h"
 
-void saw_test( void );
+void saw_test(void);
 void saw_hud(edict_t* ent);
 void saw_pmove(pmove_t* pm);
+qboolean saw_cmds(edict_t* ent);
 
 #endif // SAW_HIJACK_H
