@@ -680,9 +680,6 @@ Cmd_Help_f(edict_t *ent)
 	ent->client->showinventory = false;
 	ent->client->showscores = false;
 	
-	// andrew: set our gui off, since we have to share now
-	ent->client->showhud = false;
-
 	if (ent->client->showhelp)
 	{
 		ent->client->showhelp = false;

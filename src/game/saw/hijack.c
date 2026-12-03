@@ -8,48 +8,16 @@ void saw_test(void)
 	gi.dprintf("Test!\n");
 }
 
-// simply does flag flips
-void saw_toggle_hud(edict_t* ent)
+// update the hud or something
+void saw_hud(edict_t* ent)
 {
-
 	if (!ent)
 	{
 		return;
 	}
-
-	ent->client->showinventory = false;
-	ent->client->showscores = false;
-	ent->client->showhelp = false;
 	
-	if ( ent->client->showhud )
-	{
-		ent->client->showhud = false;
-		return;
-	}
+	ent->client->ps.stats[STAT_SAW_POINTS] = 10;
 
-	ent->client->showhud = true;
-}
-
-// sends the layout, only if layout is enabled
-void saw_send_hud(edict_t* ent)
-{
-	
-	if (!ent)
-	{
-		return;
-	}
-
-	if (!ent->client->showhud)
-	{
-		return;
-	}
-
-	char string[1024];
-	Com_sprintf(string, 1024,
-			"xv 100 yv 100 string2 \"round: %i, points: %i\" " 
-			 , level.round, ent->client->points);
-	gi.WriteByte(svc_layout);
-	gi.WriteString(string);
 }
 
 // configures pm before client calls Pmove()
@@ -72,10 +40,6 @@ qboolean saw_cmds(edict_t* ent)
 	else if (Q_stricmp(cmd, "fart-") == 0)
 	{
 		gi.dprintf("Key down!\n");
-	}
-	else if (Q_stricmp(cmd, "sawhud") == 0)
-	{
-		saw_toggle_hud(ent);
 	}
 	
 	else

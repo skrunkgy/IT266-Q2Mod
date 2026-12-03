@@ -26,6 +26,8 @@
 
 #include "../header/local.h"
 
+#include "../saw/hijack.h"
+
 void
 MoveClientToIntermission(edict_t *ent)
 {
@@ -566,12 +568,6 @@ G_SetStats(edict_t *ent)
 		}
 	}
 
-	// andrew: quake is pissing me off. i thought this was my savior.
-	if (ent->client->showhud)
-	{
-		ent->client->ps.stats[STAT_LAYOUTS] |= 1;
-	}
-
 	/* frags */
 	ent->client->ps.stats[STAT_FRAGS] = ent->client->resp.score;
 
@@ -603,6 +599,9 @@ G_SetStats(edict_t *ent)
 	}
 
 	ent->client->ps.stats[STAT_SPECTATOR] = 0;
+
+	// andrew: update stats with saw_hud
+	saw_hud(ent);
 }
 
 void

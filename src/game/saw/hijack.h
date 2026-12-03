@@ -3,9 +3,11 @@
 
 #include "../header/local.h"
 
+#define STAT_SAW_POINTS 20
+#define STAT_SAW_ROUND  21
+
 void saw_test(void);
-void saw_toggle_hud(edict_t* ent);
-void saw_send_hud(edict_t* ent);
+void saw_hud(edict_t* ent);
 void saw_pmove(pmove_t* pm);
 qboolean saw_cmds(edict_t* ent);
 

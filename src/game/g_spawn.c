@@ -475,6 +475,8 @@ SpawnEntities(const char *mapname, char *entities, const char *spawnpoint)
 
 /* =================================================================== */
 
+// andrew: FUTURE, WE CAN PUT OUR HUD HERE!!! WE PUT THE HUD HERE!!!
+
 static char *single_statusbar =
 	"yb	-24 "
 
@@ -531,6 +533,10 @@ static char *single_statusbar =
 	"	xv	148 "
 	"	pic	11 "
 	"endif "
+
+// andrew: custom hud stuff here
+	"xv 100 yv 100 string2 \" hello \" "
+	"xv 200 num 10 20"
 ;
 
 static char *dm_statusbar =
@@ -692,6 +698,7 @@ SP_worldspawn(edict_t *ent)
 	}
 	else
 	{
+		// andrew: we could technically keep calling this function for a custom hud, consider it...
 		gi.configstring(CS_STATUSBAR, single_statusbar);
 	}
 
