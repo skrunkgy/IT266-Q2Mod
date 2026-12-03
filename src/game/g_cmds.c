@@ -688,7 +688,9 @@ Cmd_Help_f(edict_t *ent)
 
 	ent->client->showhelp = true;
 	ent->client->pers.helpchanged = 0;
-	HelpComputerMessage(ent);
+	// HelpComputerMessage(ent);
+	// andrew: replace the top function with my own haha
+	saw_help(ent);
 	gi.unicast(ent, true);
 }
 

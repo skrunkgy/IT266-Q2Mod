@@ -27,6 +27,8 @@
 #include "../header/local.h"
 #include "../monster/misc/player.h"
 
+#include "../saw/hijack.h"
+
 static edict_t *current_player;
 static gclient_t *current_client;
 
@@ -1412,7 +1414,9 @@ ClientEndServerFrame(edict_t *ent)
 		if (ent->client->showhelp)
 		{
 			ent->client->pers.helpchanged = 0;
-			HelpComputerMessage(ent);
+			// HelpComputerMessage(ent);
+			// andrew: also replace here
+			saw_help(ent);
 			gi.unicast(ent, false);
 		}
 	}

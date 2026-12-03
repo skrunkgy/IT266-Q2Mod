@@ -535,8 +535,7 @@ static char *single_statusbar =
 	"endif "
 
 // andrew: custom hud stuff here
-	"xv 100 yv 100 string2 \" hello \" "
-	"xv 200 num 10 20"
+	#include "saw/hud.h"
 ;
 
 static char *dm_statusbar =

@@ -17,7 +17,19 @@ void saw_hud(edict_t* ent)
 	}
 	
 	ent->client->ps.stats[STAT_SAW_POINTS] = 10;
+}
 
+// replaces layout for the help screen
+void saw_help(edict_t* ent)
+{
+	char string[1024];
+	Com_sprintf(string, sizeof(string),
+		"xv 0 yv 0 picn conback "
+		"xv 0 yv 0 cstring2 \"Help screen\nsample \""
+	);
+	gi.WriteByte(svc_layout);
+	gi.WriteString(string);
+	gi.unicast(ent, false);
 }
 
 // configures pm before client calls Pmove()
@@ -48,4 +60,15 @@ qboolean saw_cmds(edict_t* ent)
 	}
 
 	return 1;
+}
+
+// for processing the game!
+void saw_init(edict_t* ent)
+{
+
+}
+
+void saw_frame(edict_t* ent)
+{
+
 }
