@@ -1426,7 +1426,7 @@ ClientEndServerFrame(edict_t *ent)
 		gi.unicast(ent, false);
 	}
 
-	// andrew: custom gui here
-	saw_hud(ent);
+	// andrwe: draw hud
+	saw_send_hud(ent);
 	gi.unicast(ent, false);
 }

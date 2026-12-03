@@ -566,6 +566,12 @@ G_SetStats(edict_t *ent)
 		}
 	}
 
+	// andrew: quake is pissing me off. i thought this was my savior.
+	if (ent->client->showhud)
+	{
+		ent->client->ps.stats[STAT_LAYOUTS] |= 1;
+	}
+
 	/* frags */
 	ent->client->ps.stats[STAT_FRAGS] = ent->client->resp.score;
 

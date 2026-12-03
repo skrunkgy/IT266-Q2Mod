@@ -9,3 +9,5 @@ struct perk_s {
 	int p4 :1;
 	int p5 :1;
 } perks;
+
+int showhud;
