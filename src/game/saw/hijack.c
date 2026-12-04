@@ -1,22 +1,25 @@
 #include "hijack.h"
-
 #include "../header/local.h"
 
-// test function
-void saw_test(void)
-{
-	gi.dprintf("Test!\n");
-}
-
-// update the hud or something
+// update hud stats using statusbar program
 void saw_hud(edict_t* ent)
 {
+	int i;
+
 	if (!ent)
 	{
 		return;
 	}
 	
-	ent->client->ps.stats[STAT_SAW_POINTS] = 10;
+	ent->client->ps.stats[STAT_SAW_ROUND] = level.roundnum;
+	ent->client->ps.stats[STAT_SAW_POINTS] = ent->client->points;
+
+	for (i = 0; i < 5; i++)
+	{
+		ent->client->ps.stats[STAT_SAW_PERKS + i]
+			= *(int*)(&ent->client->perks + i);
+	}
+	
 }
 
 // replaces layout for the help screen
@@ -56,19 +59,93 @@ qboolean saw_cmds(edict_t* ent)
 	
 	else
 	{
-		return 0;
+		return false;
 	}
 
-	return 1;
+	return true;
+}
+
+// spawn zombie function, not declared
+void spawn_zombie(vec3_t origin)
+{
+	edict_t* zombie;
+
+	zombie = G_Spawn();
+	zombie->classname = ""; // TODO: find a classname to rock our shit
+	zombie->zombie_fl = true;
+
+	// i want to add some kind of indicator for zombies, todo?
+
+	ED_CallSpawn(zombie);
 }
 
 // for processing the game!
-void saw_init(edict_t* ent)
+// called in SpawnEntities()
+void saw_init()
 {
-
+	level.roundnum = 1;
 }
 
-void saw_frame(edict_t* ent)
+// called in G_RunFrame(), runs every .1 seconds!
+// note: g_edicts has pointer to entities
+void saw_frame()
 {
+	int i;
+
+	// player stuff
+	gclient_t* player;
+	short* perk;
+
+	// zombie stuff
+	edict_t* ent;
+
+	// game process stuff
+	// trace_t tr;
+
+	player = game.clients; // assume our player is the only client
+	if (!player)
+	{
+		return;
+	}
+
+	// update perks, using pointer fuckery from class
+	for (perk = player->ps.stats + STAT_SAW_PERKS; perk < player->ps.stats + STAT_SAW_MAXP; perk++)
+	{
+		if (*perk < 0) // seems to get triggered, set perk bits!
+		{
+			gi.error("Perks should never be negative... %i\n", *perk);
+			*perk = 0;
+		}
+		else if (*perk)
+		{
+			(*perk)--;
+		}
+	}
+	//
+	// // process the gamemode
+	// // TODO: ...
+	//
+	// // go through every zombie, update count
+	level.zombies = 0;
+	for (ent = g_edicts; ent < &g_edicts[MAX_EDICTS]; ent++)
+	{
+		if (!ent)
+		{
+			continue;
+		}
+		if (ent->zombie_fl)
+		{
+			level.zombies++;
+
+			// particle to show it is a zombie
+			gi.WriteByte(svc_temp_entity);
+			gi.WriteByte(TE_PARASITE_ATTACK);
+			gi.WriteShort(ent - g_edicts);
+			gi.WritePosition(ent->s.origin);
+			gi.WritePosition(ent->s.origin);
+			gi.multicast(ent->s.origin, MULTICAST_PVS);
+
+		}
+	}
 
 }

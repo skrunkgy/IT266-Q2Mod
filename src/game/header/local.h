@@ -338,8 +338,8 @@ typedef struct
 
 	int power_cubes; /* ugly necessity for coop */
 
-	// andrew: round number here, realistic
-	int round;
+	// andrew: level struct appendices
+	#include "../saw/level_s.h"
 
 } level_locals_t;
 

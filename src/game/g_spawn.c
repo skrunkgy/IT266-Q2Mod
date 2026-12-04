@@ -26,6 +26,7 @@
 
 #include "header/local.h"
 #include "savegame/tables/spawnfunc_decs.h"
+#include "saw/hijack.h"
 
 typedef struct
 {
@@ -471,6 +472,10 @@ SpawnEntities(const char *mapname, char *entities, const char *spawnpoint)
 	G_FindTeams();
 
 	PlayerTrail_Init();
+
+	// andrew: level struct gets cleared here, so ill just insert it here.
+	// it doesnt matter, as long as its called before frame
+	saw_init();
 }
 
 /* =================================================================== */

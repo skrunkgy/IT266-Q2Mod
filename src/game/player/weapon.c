@@ -1103,9 +1103,6 @@ Blaster_Fire(edict_t *ent, vec3_t g_offset, int damage,
 		return;
 	}
 
-	// andrew: testing
-	saw_test();
-
 	if (is_quad)
 	{
 		damage *= 4;

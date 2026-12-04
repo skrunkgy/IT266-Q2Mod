@@ -26,6 +26,8 @@
 
 #include "header/local.h"
 
+#include "saw/hijack.h"
+
 game_locals_t game;
 level_locals_t level;
 game_import_t gi;
@@ -473,6 +475,9 @@ G_RunFrame(void)
 
 		G_RunEntity(ent);
 	}
+
+	// andrew: inject frame
+	saw_frame();
 
 	/* see if it is time to end a deathmatch */
 	CheckDMRules();

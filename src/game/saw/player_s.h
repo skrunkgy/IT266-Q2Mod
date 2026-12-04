@@ -3,9 +3,9 @@
 int points;
 
 struct perk_s {
-	int p1 :1;
-	int p2 :1;
-	int p3 :1;
-	int p4 :1;
-	int p5 :1;
+	int p1;
+	int p2;
+	int p3;
+	int p4;
+	int p5;
 } perks;

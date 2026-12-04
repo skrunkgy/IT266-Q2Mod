@@ -1,4 +1,6 @@
 // string format for our hud
-"xv 100 yv 100 string2 \" hello \" "
-"xv 120 num 2 20" // width 10 stat 20
-"xv 140 cstring \" \"" // see if i can parse this haha
+"xl 10 yt 40 string \"ROUND: \" "
+"xl 15 yt 30 num 10 20 "
+
+"xl 10 yt 65 string \"POINTS: \" "
+"xl 15 yt 55 num 10 21 "
