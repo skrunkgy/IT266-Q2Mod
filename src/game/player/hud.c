@@ -26,7 +26,7 @@
 
 #include "../header/local.h"
 
-#include "../saw/hijack.h"
+#include "../saw/saw.h"
 
 void
 MoveClientToIntermission(edict_t *ent)

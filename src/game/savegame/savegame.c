@@ -68,8 +68,6 @@
 #include "../header/local.h"
 #include "savegame.h"
 
-#include "../saw/hijack.h"
-
 /*
  * When ever the savegame version is changed, q2 will refuse to
  * load older savegames. This should be bumped if the files

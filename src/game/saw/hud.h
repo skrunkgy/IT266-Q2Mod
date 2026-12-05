@@ -4,3 +4,10 @@
 
 "xl 10 yt 65 string \"POINTS: \" "
 "xl 15 yt 55 num 10 21 "
+
+// perks
+"xl 120 yb -120 "
+
+"if 22 "
+"	string \"[]\" "
+"endif "

@@ -26,7 +26,7 @@
 
 #include "header/local.h"
 #include "savegame/tables/spawnfunc_decs.h"
-#include "saw/hijack.h"
+#include "saw/saw.h"
 
 typedef struct
 {
@@ -620,6 +620,9 @@ static char *dm_statusbar =
 	"xv 64 "
 	"stat_string 16 "
 	"endif "
+
+	// andrew: add to dm too
+	#include "saw/hud.h"
 ;
 
 /*QUAKED worldspawn (0 0 0) ?

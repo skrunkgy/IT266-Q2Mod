@@ -27,7 +27,7 @@
 #include "header/local.h"
 #include "monster/misc/player.h"
 
-#include "saw/hijack.h"
+#include "saw/saw.h"
 
 static char *
 ClientTeam(const edict_t *ent, char* value, size_t val_len)

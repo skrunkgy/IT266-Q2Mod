@@ -1152,7 +1152,7 @@ struct edict_s
 	monsterinfo_t monsterinfo;
 
 	// andrew: slot in zombie flag
-	qboolean zombie_fl;
+	#include "../saw/entity_s.h"
 };
 
 /*

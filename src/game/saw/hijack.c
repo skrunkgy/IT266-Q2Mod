@@ -1,4 +1,4 @@
-#include "hijack.h"
+#include "saw.h"
 #include "../header/local.h"
 
 // update hud stats using statusbar program
@@ -16,16 +16,17 @@ void saw_hud(edict_t* ent)
 
 	for (i = 0; i < 5; i++)
 	{
+		*(int*)(&ent->client->perks) = 0xFFFFFFFF;
 		ent->client->ps.stats[STAT_SAW_PERKS + i]
 			= *(int*)(&ent->client->perks + i);
 	}
-	
 }
 
 // replaces layout for the help screen
 void saw_help(edict_t* ent)
 {
 	char string[1024];
+
 	Com_sprintf(string, sizeof(string),
 		"xv 0 yv 0 picn conback "
 		"xv 0 yv 0 cstring2 \"Help screen\nsample \""
@@ -35,12 +36,6 @@ void saw_help(edict_t* ent)
 	gi.unicast(ent, false);
 }
 
-// configures pm before client calls Pmove()
-void saw_pmove(pmove_t* pm)
-{
-	
-}
-
 // check if any custom commands, otherwise return false to ClientCommands()
 qboolean saw_cmds(edict_t* ent)
 {
@@ -48,21 +43,100 @@ qboolean saw_cmds(edict_t* ent)
 
 	cmd = gi.argv(0);
 
-	if (Q_stricmp(cmd, "fart+") == 0)
+	if (!Q_stricmp(cmd, "dash"))
 	{
-		gi.dprintf("Key up!\n");
+		// air dash
+		// move out plz
+		if (!ent->groundentity)
+		{
+			vec3_t dir;
+
+			VectorClear(dir);
+			AngleVectors(ent->client->v_angle, dir, NULL, NULL);
+			dir[2] = 0; // dont go up
+			VectorNormalize(dir);
+			VectorMA(ent->velocity, 600.f, dir, ent->velocity);
+		}
 	}
-	else if (Q_stricmp(cmd, "fart-") == 0)
-	{
-		gi.dprintf("Key down!\n");
-	}
-	
 	else
 	{
 		return false;
 	}
 
 	return true;
+}
+
+// called in ClientThink, separate logic plz
+vec3_t crouchslide; // should be moved out'
+qboolean latchwall;
+
+void saw_cthink(edict_t* ent, usercmd_t* ucmd)
+{
+
+	// general movement shit
+	vec3_t movement, forward, right;
+
+	// walljump
+	vec3_t start, dir;
+	trace_t walltouch;
+
+	VectorClear(movement);
+
+	AngleVectors(ent->client->v_angle, forward, right, NULL);
+	VectorMA(movement, ucmd->forwardmove, forward, movement);
+	VectorMA(movement, ucmd->sidemove, right, movement);
+	movement[2] = 0;
+	
+	VectorSet(start, 0, 0, ent->viewheight);
+	VectorMA(start, 1, ent->s.origin, start);
+
+	VectorMA(start, .1, ent->velocity, dir);
+	VectorMA(dir, 1, movement, dir);
+
+	walltouch = gi.trace(start, ent->mins, ent->maxs, dir, ent, MASK_ALL);
+	if (walltouch.fraction < 1)
+	{
+		vec3_t normal;
+		vec3_t up;
+		VectorSet(up, 0, 0, 1);
+		VectorCopy(walltouch.plane.normal, normal);
+		gi.dprintf("Dot product is %f\n", DotProduct(normal, up));
+	}
+
+	// crouch slide
+	if (ucmd->upmove < 0)
+	{
+		
+		if (VectorLength(crouchslide))
+		{
+			ent->velocity[0] = crouchslide[0];
+			ent->velocity[1] = crouchslide[1];
+			// we leave vertical alone for gravity
+		}
+		else if (ent->groundentity)
+		{
+			VectorClear(movement);
+
+			AngleVectors(ent->client->v_angle, forward, right, NULL);
+
+			if (!ucmd->forwardmove && !ucmd->sidemove)
+			{
+				ucmd->forwardmove = 1; // doesnt matter what it is!
+			}
+
+			VectorMA(movement, ucmd->forwardmove, forward, movement);
+			VectorMA(movement, ucmd->sidemove, right, movement);
+			movement[2] = 0;
+
+			VectorNormalize(movement);
+
+			VectorMA(ent->velocity, 400.f, movement, crouchslide);
+		}
+	}
+	else
+	{
+		VectorClear(crouchslide);
+	}
 }
 
 // spawn zombie function, not declared
@@ -73,8 +147,6 @@ void spawn_zombie(vec3_t origin)
 	zombie = G_Spawn();
 	zombie->classname = ""; // TODO: find a classname to rock our shit
 	zombie->zombie_fl = true;
-
-	// i want to add some kind of indicator for zombies, todo?
 
 	ED_CallSpawn(zombie);
 }
@@ -87,14 +159,10 @@ void saw_init()
 }
 
 // called in G_RunFrame(), runs every .1 seconds!
-// note: g_edicts has pointer to entities
 void saw_frame()
 {
-	int i;
-
 	// player stuff
 	gclient_t* player;
-	short* perk;
 
 	// zombie stuff
 	edict_t* ent;
@@ -109,22 +177,14 @@ void saw_frame()
 	}
 
 	// update perks, using pointer fuckery from class
-	for (perk = player->ps.stats + STAT_SAW_PERKS; perk < player->ps.stats + STAT_SAW_MAXP; perk++)
+	for (int* perk = (int*)&player->perks; perk < &player->perks.p5; perk++)
 	{
-		if (*perk < 0) // seems to get triggered, set perk bits!
-		{
-			gi.error("Perks should never be negative... %i\n", *perk);
-			*perk = 0;
-		}
-		else if (*perk)
-		{
-			(*perk)--;
-		}
+		// process each perk... TODO
 	}
-	//
-	// // process the gamemode
-	// // TODO: ...
-	//
+
+	// process the gamemode
+	// TODO: ...
+
 	// // go through every zombie, update count
 	level.zombies = 0;
 	for (ent = g_edicts; ent < &g_edicts[MAX_EDICTS]; ent++)
@@ -144,7 +204,6 @@ void saw_frame()
 			gi.WritePosition(ent->s.origin);
 			gi.WritePosition(ent->s.origin);
 			gi.multicast(ent->s.origin, MULTICAST_PVS);
-
 		}
 	}
 

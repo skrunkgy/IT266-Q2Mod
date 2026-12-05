@@ -1,5 +1,5 @@
-#ifndef SAW_HIJACK_H
-#define SAW_HIJACK_H
+#ifndef SAW_H
+#define SAW_H
 
 #include "../header/local.h"
 
@@ -7,12 +7,13 @@
 #define STAT_SAW_POINTS	21
 #define STAT_SAW_PERKS	22 // 22-26 used for perk stats (can be timers!)
 #define STAT_SAW_MAXP	26
+#define STAT_SAW_CHANCE 27 // for gamble spell
 
+// hijack.c
 void saw_hud(edict_t* ent);
 void saw_help(edict_t* ent);
-void saw_pmove(pmove_t* pm);
+void saw_cthink(edict_t* ent, usercmd_t* ucmd);
 qboolean saw_cmds(edict_t* ent);
-
 void saw_init();
 void saw_frame();
 

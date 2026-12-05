@@ -27,7 +27,7 @@
 #include "../header/local.h"
 #include "../monster/misc/player.h"
 
-#include "../saw/hijack.h"
+#include "../saw/saw.h"
 #include "../saw/texts.h"
 
 void ClientUserinfoChanged(edict_t *ent, char *userinfo);
@@ -2197,7 +2197,6 @@ ClientThink(edict_t *ent, usercmd_t *ucmd)
 		pm.pointcontents = gi.pointcontents;
 
 		/* perform a pmove */
-		saw_pmove(&pm);
 		gi.Pmove(&pm);
 
 		/* save results of pmove */
@@ -2347,6 +2346,9 @@ ClientThink(edict_t *ent, usercmd_t *ucmd)
 			UpdateChaseCam(other);
 		}
 	}
+
+	// andrew: hijack client think
+	saw_cthink(ent, ucmd);
 }
 
 /*

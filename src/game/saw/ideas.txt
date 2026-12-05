@@ -1,0 +1,106 @@
+# IDEAS
+Courtesy of Gurt Games top Game Designers
+
+## Spell ideas (NEED 10)
+
+ZAP SPELL
+- replaces default blaster
+- hitscan
+- blue lightning
+
+FART SPELL
+- Emits from behind player. If in air, grants air boost
+
+KNIFEY KNIFEY SPELL
+- short range, essentially a shank
+- backstabs do more damage
+
+PISS SPELL
+- A bunch of piss particles emit
+- maybe make the enemy yellow somehow? (texture swap?)
+- possibly make disoriented until piss wears off
+
+POISON SPELL
+- Radius spell
+- entities who get hit will lose damage over time (not area effect, poison sticks with them)
+
+FREEZE SPELL
+- hit scan, big cool down
+- enemy cant move for a bit
+
+BLACKHOLE SPELL
+- slow moving blackhole
+- enemies get sucked in towards blackhole
+
+LEVITATING SPELL
+- enemies in range will start levitating
+- also stop moving
+- hella expensive
+
+FIRE WALL SPELL
+- like phoenix, starts making a firewall
+- change trajectory with looking?
+
+GAMBLE SPELL
+- gamble your points
+- if win, win back quadruple amount it cost
+- if lost, just waste how ever much it costs
+- "+" and "-" dictate chances, higher risk = higher reward
+- hud component
+
+
+## Movement abilities (NEED 5)
+
+AIR DASH
+- while in air, can boost forward
+
+WALL JUMP
+- while next to wall, begins sliding down
+- while touching wall, can kick off wall
+
+GROUND SLAM
+- freeze in place, start moving down fast
+- sends entities in the air, deals some damage
+
+CROUCH SLIDE
+- when crouched and holding shift, start moving forward
+- ultrakill inspired
+
+STEP BACK
+- cool down
+- travel to previous spot
+
+BULL CHARGE
+- keep charging, cannot stop once started (until timer runs out)
+- knocks entity, also does damage
+
+
+## Perks (need 5)
+- unlocked via challenges, grant a perk for some time
+
+DAMAGE MULTIPLIER
+- grants extra damage (by multiplying)
+- CHALLENGE: kill X enemies without stopping
+
+POINTS MULTIPLIER
+- extra points rewarded
+- CHALLENGE: kill X enemies in Y time
+
+EXTRA AIR DASH
+- mid air dash has one more charge
+- CHALLENGE: kill X airborn enemies
+
+HEALTH REGEN
+- slowly regenerate health
+- CHALLENGE: kill X enemies while under Y health
+
+CAST SPEED
+- firerate of spells are faster
+- CHALLENGE: kill X enemies with different spells
+
+
+## other ideas for deliverables
+
+WHAT WE NEED
+- monsters spawning in waves
+- points + shop system

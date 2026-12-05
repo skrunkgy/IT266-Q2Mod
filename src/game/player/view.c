@@ -27,7 +27,7 @@
 #include "../header/local.h"
 #include "../monster/misc/player.h"
 
-#include "../saw/hijack.h"
+#include "../saw/saw.h"
 
 static edict_t *current_player;
 static gclient_t *current_client;
@@ -332,7 +332,8 @@ SV_CalcViewOffset(edict_t *ent)
 
 		if (ent->client->ps.pmove.pm_flags & PMF_DUCKED)
 		{
-			delta *= 6; /* crouching */
+			// andrew: change to 0 so it isnt obnoxious
+			delta *= 0; /* crouching */
 		}
 
 		angles[PITCH] += delta;
@@ -340,7 +341,8 @@ SV_CalcViewOffset(edict_t *ent)
 
 		if (ent->client->ps.pmove.pm_flags & PMF_DUCKED)
 		{
-			delta *= 6; /* crouching */
+			// andrew: here too
+			delta *= 0; /* crouching */
 		}
 
 		if (bobcycle & 1)

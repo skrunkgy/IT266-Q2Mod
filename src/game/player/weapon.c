@@ -28,9 +28,6 @@
 #include "../monster/misc/player.h"
 #include <limits.h>
 
-// andrew: test saw
-#include "../saw/hijack.h"
-
 #define PLAYER_NOISE_SELF 0
 #define PLAYER_NOISE_IMPACT 1
 

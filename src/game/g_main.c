@@ -26,7 +26,7 @@
 
 #include "header/local.h"
 
-#include "saw/hijack.h"
+#include "saw/saw.h"
 
 game_locals_t game;
 level_locals_t level;
