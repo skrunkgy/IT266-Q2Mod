@@ -68,7 +68,9 @@ qboolean saw_cmds(edict_t* ent)
 
 // called in ClientThink, separate logic plz
 vec3_t crouchslide; // should be moved out'
-qboolean latchwall;
+
+// for walljump
+vec3_t walldir = {0};
 
 void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 {
@@ -77,30 +79,53 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 	vec3_t movement, forward, right;
 
 	// walljump
-	vec3_t start, dir;
-	trace_t walltouch;
+	vec3_t end;
+	trace_t walltr;
 
 	VectorClear(movement);
+	VectorClear(end);
 
 	AngleVectors(ent->client->v_angle, forward, right, NULL);
 	VectorMA(movement, ucmd->forwardmove, forward, movement);
 	VectorMA(movement, ucmd->sidemove, right, movement);
 	movement[2] = 0;
+
+	VectorNormalize(movement);
 	
-	VectorSet(start, 0, 0, ent->viewheight);
-	VectorMA(start, 1, ent->s.origin, start);
+	VectorMA(ent->s.origin, 50.f, movement, end); // here for length detecting wall
 
-	VectorMA(start, .1, ent->velocity, dir);
-	VectorMA(dir, 1, movement, dir);
+	// trace for initial latch
+	walltr = gi.trace(ent->s.origin, ent->mins, ent->maxs, end, ent, CONTENTS_SOLID | CONTENTS_WINDOW );
 
-	walltouch = gi.trace(start, ent->mins, ent->maxs, dir, ent, MASK_ALL);
-	if (walltouch.fraction < 1)
+	if (walltr.fraction < 1)
 	{
 		vec3_t normal;
-		vec3_t up;
-		VectorSet(up, 0, 0, 1);
-		VectorCopy(walltouch.plane.normal, normal);
-		gi.dprintf("Dot product is %f\n", DotProduct(normal, up));
+		VectorCopy(walltr.plane.normal, normal);
+		if (fabs(normal[2]) < .2)
+		{
+			// wall should be from normal
+			gi.dprintf("wall and framenum %i\n", level.framenum);
+			VectorMA(walldir, -1, normal, walldir);
+		}
+	}
+	
+	// trace if we latched
+	if (VectorLength(walldir))
+	{
+		VectorMA(ent->s.origin, 10.f, walldir, end); // here for length for sticking on wall
+		walltr = gi.trace(ent->s.origin, ent->mins, ent->maxs, end, ent, CONTENTS_SOLID | CONTENTS_WINDOW );
+		if (walltr.fraction < 1 && ucmd->upmove > 0 && ent->velocity[2] < 0)
+		{
+			vec3_t newvel;
+			VectorSet(newvel, 0, 0, 400);
+			VectorMA(newvel, 300, walltr.plane.normal, newvel);
+			VectorAdd(newvel, ent->velocity, ent->velocity);
+			gi.dprintf("impulse is %i\n", ucmd->impulse);
+		}
+		else
+		{
+			VectorClear(walldir);
+		}
 	}
 
 	// crouch slide
@@ -121,7 +146,7 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 
 			if (!ucmd->forwardmove && !ucmd->sidemove)
 			{
-				ucmd->forwardmove = 1; // doesnt matter what it is!
+				ucmd->forwardmove = 1; // doesnt matter what it is
 			}
 
 			VectorMA(movement, ucmd->forwardmove, forward, movement);
@@ -149,6 +174,11 @@ void spawn_zombie(vec3_t origin)
 	zombie->zombie_fl = true;
 
 	ED_CallSpawn(zombie);
+}
+
+void saw_monster_die(edict_t* ent)
+{
+
 }
 
 // for processing the game!

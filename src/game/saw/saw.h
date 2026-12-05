@@ -14,6 +14,7 @@ void saw_hud(edict_t* ent);
 void saw_help(edict_t* ent);
 void saw_cthink(edict_t* ent, usercmd_t* ucmd);
 qboolean saw_cmds(edict_t* ent);
+void saw_monster_die(edict_t* ent); // implement
 void saw_init();
 void saw_frame();
 

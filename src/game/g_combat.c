@@ -26,6 +26,8 @@
 
 #include "header/local.h"
 
+#include "saw/saw.h"
+
 /*
  * Returns true if the inflictor can
  * directly damage the target.  Used for
@@ -164,6 +166,7 @@ Killed(edict_t *targ, edict_t *inflictor, edict_t *attacker,
 	}
 	
 	// andrew: monster is killed, rest in piss
+	saw_monster_die(targ);
 	targ->die(targ, inflictor, attacker, damage, point);
 }
 

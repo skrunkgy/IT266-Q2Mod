@@ -329,11 +329,11 @@ SV_CalcViewOffset(edict_t *ent)
 
 		/* add angles based on bob */
 		delta = bobfracsin * bob_pitch->value * xyspeed;
+		delta = 0;
 
 		if (ent->client->ps.pmove.pm_flags & PMF_DUCKED)
 		{
-			// andrew: change to 0 so it isnt obnoxious
-			delta *= 0; /* crouching */
+			delta *= 6; /* crouching */
 		}
 
 		angles[PITCH] += delta;
@@ -341,15 +341,15 @@ SV_CalcViewOffset(edict_t *ent)
 
 		if (ent->client->ps.pmove.pm_flags & PMF_DUCKED)
 		{
-			// andrew: here too
-			delta *= 0; /* crouching */
+			delta *= 6; /* crouching */
 		}
 
 		if (bobcycle & 1)
 		{
 			delta = -delta;
 		}
-
+		
+		delta = 0;
 		angles[ROLL] += delta;
 	}
 
