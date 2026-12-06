@@ -579,8 +579,8 @@ Cmd_Use_f(edict_t *ent)
 
 	index = ITEM_INDEX(it);
 
-	// andrew: where put?
-	if (!saw_buy_spells(ent, it))
+	// andrew: returns false if are in menu
+	if (saw_buy_spells(ent, it))
 	{
 		return;
 	}

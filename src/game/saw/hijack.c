@@ -1,5 +1,6 @@
 #include "saw.h"
 #include "../header/local.h"
+#include "../../client/sound/header/vorbis.h"
 
 // update hud stats using statusbar program
 void saw_hud(edict_t* ent)
@@ -45,13 +46,19 @@ qboolean saw_buy_spells(edict_t* ent, gitem_t* it)
 	{
 		return false; // premature return, not here to buy spells
 	}
+
+	if (!Q_stricmp(it->classname, "weapon_blaster"))
+	{
+		gi.dprintf("No need to purchase this spell!\n");
+		return true;
+	}
 	
 	ammo = FindItem(it->ammo);
 
 	if (ent->client->points < ammo->price)
 	{
 		gi.dprintf("You can't buy this...\n");
-		return false;
+		return true;
 	}
 	
 	// mostly stolen from give command, some twists...
@@ -230,9 +237,12 @@ void saw_monster_die(edict_t* targ, edict_t* attacker)
 
 // for processing the game!
 // called in SpawnEntities()
-void saw_init()
+void saw_init(edict_t* ent)
 {
 	level.roundnum = 1;
+
+	// for some stupid fucking reason, the music wont loop :(
+	gi.AddCommandString("ogg play IntotheFire.ogg");
 }
 
 // called in G_RunFrame(), runs every .1 seconds!
