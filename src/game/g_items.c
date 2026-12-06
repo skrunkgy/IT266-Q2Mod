@@ -1819,7 +1819,7 @@ static const gitem_t gameitemlist[] = {
 		NULL, 0,
 		"models/weapons/v_blast/tris.md2",
 		"w_blaster",
-		"Blaster",
+		"ZAP SPELL",
 		0,
 		0,
 		NULL,
@@ -1827,7 +1827,7 @@ static const gitem_t gameitemlist[] = {
 		WEAP_BLASTER,
 		NULL,
 		0,
-		"weapons/blastf1a.wav misc/lasfly.wav"
+		"weapons/blastf1a.wav misc/lasfly.wav",
 	},
 
 	/* QUAKED weapon_shotgun (.3 .3 1) (-16 -16 -16) (16 16 16) */
@@ -1841,15 +1841,15 @@ static const gitem_t gameitemlist[] = {
 		"models/weapons/g_shotg/tris.md2", EF_ROTATE,
 		"models/weapons/v_shotg/tris.md2",
 		"w_shotgun",
-		"Shotgun",
+		"Shotgun",// andrew: change name here, but also rebind
 		0,
 		1,
-		"Shells",
+		"spell2", // andrew: what ammo it uses i guess, no idea where this is tho
 		IT_WEAPON | IT_STAY_COOP,
 		WEAP_SHOTGUN,
 		NULL,
 		0,
-		"weapons/shotgf1b.wav weapons/shotgr1b.wav"
+		"weapons/shotgf1b.wav weapons/shotgr1b.wav",
 	},
 
 	/* QUAKED weapon_supershotgun (.3 .3 1) (-16 -16 -16) (16 16 16) */
@@ -2050,6 +2050,9 @@ static const gitem_t gameitemlist[] = {
 		"sprites/s_bfg1.sp2 sprites/s_bfg2.sp2 sprites/s_bfg3.sp2 weapons/bfg__f1y.wav weapons/bfg__l1a.wav weapons/bfg__x1b.wav weapons/bfg_hum.wav"
 	},
 
+	// andrew: import our own ammo
+	#include "saw/ammos.h"
+
 	/* QUAKED ammo_shells (.3 .3 1) (-16 -16 -16) (16 16 16) */
 	{
 		"ammo_shells",
@@ -2063,7 +2066,7 @@ static const gitem_t gameitemlist[] = {
 		"a_shells",
 		"Shells",
 		3,
-		10,
+		10, // andrew: ammo given for spell
 		NULL,
 		IT_AMMO,
 		0,

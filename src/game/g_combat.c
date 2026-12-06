@@ -164,9 +164,9 @@ Killed(edict_t *targ, edict_t *inflictor, edict_t *attacker,
 		targ->touch = NULL;
 		monster_death_use(targ);
 	}
-	
+
 	// andrew: monster is killed, rest in piss
-	saw_monster_die(targ);
+	saw_monster_die(targ, attacker);
 	targ->die(targ, inflictor, attacker, damage, point);
 }
 

@@ -261,6 +261,9 @@ typedef struct gitem_s
 	int tag;
 
 	const char *precaches;            /* string of all models, sounds, and images this item will use */
+	
+	// andrew: everything comes with a price...
+	int price;
 } gitem_t;
 
 /* this structure is left intact through an entire game

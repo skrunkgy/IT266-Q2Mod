@@ -349,7 +349,10 @@ SV_CalcViewOffset(edict_t *ent)
 			delta = -delta;
 		}
 		
-		delta = 0;
+		if (ent->client->ps.pmove.pm_flags & PMF_DUCKED)
+		{
+			delta = 0;
+		}
 		angles[ROLL] += delta;
 	}
 

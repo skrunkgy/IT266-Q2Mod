@@ -579,10 +579,15 @@ Cmd_Use_f(edict_t *ent)
 
 	index = ITEM_INDEX(it);
 
+	// andrew: where put?
+	if (!saw_buy_spells(ent, it))
+	{
+		return;
+	}
+
 	if (!ent->client->pers.inventory[index])
 	{
 		gi.cprintf(ent, PRINT_HIGH, "Out of item: %s\n", s);
-		return;
 	}
 
 	it->use(ent, it);
@@ -1948,6 +1953,7 @@ ClientCommand(edict_t *ent)
 
 	if (Q_stricmp(cmd, "use") == 0)
 	{
+		// andrew: hijack this for our buy menu! (or the command itself)
 		Cmd_Use_f(ent);
 	}
 	else if (Q_stricmp(cmd, "drop") == 0)

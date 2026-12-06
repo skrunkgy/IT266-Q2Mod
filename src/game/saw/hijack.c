@@ -16,9 +16,8 @@ void saw_hud(edict_t* ent)
 
 	for (i = 0; i < 5; i++)
 	{
-		*(int*)(&ent->client->perks) = 0xFFFFFFFF;
 		ent->client->ps.stats[STAT_SAW_PERKS + i]
-			= *(int*)(&ent->client->perks + i);
+			= ((int*)&ent->client->perks)[i];
 	}
 }
 
@@ -34,6 +33,54 @@ void saw_help(edict_t* ent)
 	gi.WriteByte(svc_layout);
 	gi.WriteString(string);
 	gi.unicast(ent, false);
+}
+
+// check if the player is buying an item, can afford it, etc
+qboolean saw_buy_spells(edict_t* ent, gitem_t* it)
+{
+	edict_t* it_ent;
+	gitem_t* ammo;
+
+	if (!ent->client->showhelp)
+	{
+		return false; // premature return, not here to buy spells
+	}
+	
+	ammo = FindItem(it->ammo);
+
+	if (ent->client->points < ammo->price)
+	{
+		gi.dprintf("You can't buy this...\n");
+		return false;
+	}
+	
+	// mostly stolen from give command, some twists...
+	
+	it_ent = G_Spawn();
+	it_ent->classname = it->classname;
+
+	// if we arent full on ammo
+	if (ent->client->pers.inventory[ITEM_INDEX(ammo)] != ammo->quantity)
+	{
+		ent->client->pers.inventory[ITEM_INDEX(ammo)] = 0;
+	}
+	else
+	{
+		gi.dprintf("Already full on %s\n", it->pickup_name);
+		return true;
+	}
+
+	SpawnItem(it_ent, it);
+	Touch_Item(it_ent, ent, NULL, NULL);
+
+	if (it_ent->inuse)
+	{
+		G_FreeEdict(it_ent);
+	}
+
+	gi.dprintf("CHACHING!\n");
+
+	return true;
 }
 
 // check if any custom commands, otherwise return false to ClientCommands()
@@ -67,14 +114,13 @@ qboolean saw_cmds(edict_t* ent)
 }
 
 // called in ClientThink, separate logic plz
-vec3_t crouchslide; // should be moved out'
+vec3_t crouchslide; // should be moved to player struct
 
 // for walljump
 vec3_t walldir = {0};
 
 void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 {
-
 	// general movement shit
 	vec3_t movement, forward, right;
 
@@ -101,10 +147,9 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 	{
 		vec3_t normal;
 		VectorCopy(walltr.plane.normal, normal);
-		if (fabs(normal[2]) < .2)
+		if (fabs(normal[2]) < .1)
 		{
 			// wall should be from normal
-			gi.dprintf("wall and framenum %i\n", level.framenum);
 			VectorMA(walldir, -1, normal, walldir);
 		}
 	}
@@ -120,7 +165,6 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 			VectorSet(newvel, 0, 0, 400);
 			VectorMA(newvel, 300, walltr.plane.normal, newvel);
 			VectorAdd(newvel, ent->velocity, ent->velocity);
-			gi.dprintf("impulse is %i\n", ucmd->impulse);
 		}
 		else
 		{
@@ -176,9 +220,12 @@ void spawn_zombie(vec3_t origin)
 	ED_CallSpawn(zombie);
 }
 
-void saw_monster_die(edict_t* ent)
+void saw_monster_die(edict_t* targ, edict_t* attacker)
 {
-
+	if (attacker->client && (targ->svflags & SVF_MONSTER) && (targ->deadflag != DEAD_DEAD))
+	{
+		attacker->client->points += 40 + 10 * level.roundnum;
+	}
 }
 
 // for processing the game!
@@ -207,9 +254,9 @@ void saw_frame()
 	}
 
 	// update perks, using pointer fuckery from class
-	for (int* perk = (int*)&player->perks; perk < &player->perks.p5; perk++)
+	for (int* perk = (int*)&player->perks; perk <= &player->perks.p5; perk++)
 	{
-		// process each perk... TODO
+
 	}
 
 	// process the gamemode
@@ -227,7 +274,7 @@ void saw_frame()
 		{
 			level.zombies++;
 
-			// particle to show it is a zombie
+			// particle to show it is a zombie?
 			gi.WriteByte(svc_temp_entity);
 			gi.WriteByte(TE_PARASITE_ATTACK);
 			gi.WriteShort(ent - g_edicts);
@@ -236,5 +283,4 @@ void saw_frame()
 			gi.multicast(ent->s.origin, MULTICAST_PVS);
 		}
 	}
-
 }

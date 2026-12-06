@@ -7,7 +7,26 @@
 
 // perks
 "xl 120 yb -120 "
-
 "if 22 "
+"	string \"[]\" "
+"endif "
+
+"xl 135 "
+"if 23 "
+"	string \"[]\" "
+"endif "
+
+"xl 150 "
+"if 24 "
+"	string \"[]\" "
+"endif "
+
+"xl 165 "
+"if 25 "
+"	string \"[]\" "
+"endif "
+
+"xl 180 "
+"if 26 "
 "	string \"[]\" "
 "endif "

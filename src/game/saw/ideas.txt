@@ -104,3 +104,20 @@ CAST SPEED
 WHAT WE NEED
 - monsters spawning in waves
 - points + shop system
+
+## CHUD CORNER
+
+WHAT IS DONE:
+- 3/5 movements, AIR DASH (unlimited), WALL JUMP, CROUCH SLIDE
+- points + shop (f1 and 0-9 for buying)
+
+WHAT NEEDS WORK:
+- rework hud, make perks meaninful (like text or something)
+- need to rename weapons, add custom ammos for custom ammounts
+- need to see how to spawn zombies, we already track them!
+- help screen first draft before picking spells
+
+TODO:
+- finish movement abilities
+- figure out perk timers somehow
+- finish help screen
