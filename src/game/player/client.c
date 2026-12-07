@@ -1824,8 +1824,6 @@ ClientBegin(edict_t *ent)
 		}
 	}
 
-	saw_init(ent);
-
 	/* make sure all view stuff is valid */
 	ClientEndServerFrame(ent);
 }

@@ -16,7 +16,7 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd);
 qboolean saw_buy_spells(edict_t* ent, gitem_t* it);
 qboolean saw_cmds(edict_t* ent);
 void saw_monster_die(edict_t* targ, edict_t* attacker);
-void saw_init(edict_t* ent);
+void saw_init();
 void saw_frame();
 
 #endif // SAW_HIJACK_H

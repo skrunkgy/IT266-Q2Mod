@@ -112,6 +112,18 @@ qboolean saw_cmds(edict_t* ent)
 			VectorMA(ent->velocity, 600.f, dir, ent->velocity);
 		}
 	}
+	else if (!Q_stricmp(cmd, "recall"))
+	{
+		// perhaps make a separate chain? this is supposed to be for pursuit
+		edict_t* trail;
+		trail = PlayerTrail_LastSpot();
+
+		if (VectorLength(trail->s.origin))
+		{
+			VectorCopy(trail->s.origin, ent->s.origin);
+		}
+		// otherwise, we cannot
+	}
 	else
 	{
 		return false;
@@ -125,6 +137,11 @@ vec3_t crouchslide; // should be moved to player struct
 
 // for walljump
 vec3_t walldir = {0};
+
+// groundpound
+qboolean groundpound = false;
+qboolean groundpounding = true;
+int framesinair = 0; // number of frames in the air left
 
 void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 {
@@ -213,6 +230,32 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 	{
 		VectorClear(crouchslide);
 	}
+
+	VectorSet(end, 0, 0, -30);
+	VectorMA(end, 1.f, ent->s.origin, end);
+
+	// ground pound
+	if (ucmd->upmove >= 0 && gi.trace(ent->s.origin, ent->mins, ent->maxs, end, ent, CONTENTS_SOLID).fraction == 1)
+	{
+		// reset ability to ground pound
+		groundpound = true;
+	}
+	if (ucmd->upmove < 0 && groundpound)
+	{
+		groundpound = false;
+		groundpounding = true;
+	}
+	else if (groundpounding)
+	{
+		if (ent->groundentity)
+		{
+			groundpounding = false;
+		}
+		else
+		{
+			VectorSet(ent->velocity, 0, 0, -500);
+		}
+	}
 }
 
 // spawn zombie function, not declared
@@ -237,7 +280,7 @@ void saw_monster_die(edict_t* targ, edict_t* attacker)
 
 // for processing the game!
 // called in SpawnEntities()
-void saw_init(edict_t* ent)
+void saw_init()
 {
 	level.roundnum = 1;
 

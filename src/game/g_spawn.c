@@ -472,6 +472,8 @@ SpawnEntities(const char *mapname, char *entities, const char *spawnpoint)
 	G_FindTeams();
 
 	PlayerTrail_Init();
+
+	saw_init();
 }
 
 /* =================================================================== */
