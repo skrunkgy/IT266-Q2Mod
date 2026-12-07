@@ -91,6 +91,20 @@ qboolean saw_buy_spells(edict_t* ent, gitem_t* it)
 	return true;
 }
 
+// spawn zombie function, not declared
+edict_t* spawn_zombie()
+{
+	edict_t* zombie;
+
+	zombie = G_Spawn();
+	zombie->classname = "monster_soldier";
+
+	ED_CallSpawn(zombie);
+
+	zombie->zombie_fl = true;
+	return zombie;
+}
+
 // check if any custom commands, otherwise return false to ClientCommands()
 qboolean saw_cmds(edict_t* ent)
 {
@@ -124,6 +138,7 @@ qboolean saw_cmds(edict_t* ent)
 		if (VectorLength(trail->s.origin))
 		{
 			VectorCopy(trail->s.origin, ent->s.origin);
+			VectorClear(ent->velocity);
 			gi.WriteByte(svc_temp_entity);
 			gi.WriteByte(TE_BFG_BIGEXPLOSION);
 			gi.WritePosition(ent->s.origin);
@@ -132,6 +147,40 @@ qboolean saw_cmds(edict_t* ent)
 				"misc/tele1.wav"), 1, ATTN_NORM, 0);
 		}
 		// otherwise, we cannot
+	}
+	else if (!Q_stricmp(cmd, "sawtest"))
+	{
+		trace_t tr;
+		vec3_t start, end;
+
+		float ra = frandk() * 2 * M_PI;
+
+		VectorSet(start, cos(ra) * 300, sin(ra) * 300, 50);
+		VectorSet(end, 0, 0, -3000);
+
+		VectorAdd(start, ent->s.origin, start);
+		VectorAdd(start, end, end);
+		
+		tr = gi.trace(start, NULL, NULL, end, ent ,MASK_ALL);
+
+		if (tr.fraction < 1)
+		{
+			gi.WriteByte(svc_temp_entity);
+			gi.WriteByte(TE_DEBUGTRAIL);
+			gi.WritePosition(ent->s.origin);
+			gi.WritePosition(tr.endpos);
+			gi.unicast(ent, true);
+
+			edict_t* zm = spawn_zombie();
+			VectorCopy(tr.endpos, zm->s.origin);
+			zm->s.origin[2] += 6;
+		}
+		else
+		{
+			gi.dprintf("Did not hit...\n");
+		}
+
+
 	}
 	else
 	{
@@ -150,7 +199,6 @@ vec3_t walldir = {0};
 // groundpound
 qboolean groundpound = false;
 qboolean groundpounding = false;
-int framesinair = 0; // number of frames in the air left
 
 void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 {
@@ -274,18 +322,6 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 	}
 }
 
-// spawn zombie function, not declared
-void spawn_zombie(vec3_t origin)
-{
-	edict_t* zombie;
-
-	zombie = G_Spawn();
-	zombie->classname = "monster_soldier";
-	zombie->zombie_fl = true;
-
-	ED_CallSpawn(zombie);
-}
-
 void saw_monster_die(edict_t* targ, edict_t* attacker)
 {
 	if (attacker->client && (targ->svflags & SVF_MONSTER) && (targ->deadflag != DEAD_DEAD))
@@ -301,6 +337,7 @@ void saw_init()
 	level.roundnum = 1;
 
 	// for some stupid fucking reason, the music wont loop :(
+	gi.cvar_set("ogg_shuffle", "0");
 	gi.AddCommandString("ogg play IntotheFire.ogg\n");
 }
 
