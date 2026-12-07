@@ -408,6 +408,9 @@ ChangeWeapon(edict_t *ent)
 static void
 NoAmmoWeaponChange(edict_t *ent)
 {
+	// andrew: changes to this are causing a seg fault, we will just return
+	return;
+
 	if (ent->client->pers.inventory[ITEM_INDEX(FindItem("slugs"))] &&
 		ent->client->pers.inventory[ITEM_INDEX(FindItem("railgun"))])
 	{

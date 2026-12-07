@@ -753,7 +753,8 @@ P_FallingDamage(edict_t *ent)
 	}
 	else
 	{
-		ent->s.event = EV_FALLSHORT;
+		// andrew: removing this sound because its ugly
+		// ent->s.event = EV_FALLSHORT;
 		return;
 	}
 }

@@ -1,6 +1,7 @@
 #include "saw.h"
 #include "../header/local.h"
-#include "../../client/sound/header/vorbis.h"
+
+
 
 // update hud stats using statusbar program
 void saw_hud(edict_t* ent)
@@ -110,6 +111,8 @@ qboolean saw_cmds(edict_t* ent)
 			dir[2] = 0; // dont go up
 			VectorNormalize(dir);
 			VectorMA(ent->velocity, 600.f, dir, ent->velocity);
+			gi.sound(ent, CHAN_AUTO, gi.soundindex(
+				"world/steam1.wav"), 1, ATTN_NORM, 0);
 		}
 	}
 	else if (!Q_stricmp(cmd, "recall"))
@@ -121,6 +124,12 @@ qboolean saw_cmds(edict_t* ent)
 		if (VectorLength(trail->s.origin))
 		{
 			VectorCopy(trail->s.origin, ent->s.origin);
+			gi.WriteByte(svc_temp_entity);
+			gi.WriteByte(TE_BFG_BIGEXPLOSION);
+			gi.WritePosition(ent->s.origin);
+			gi.multicast(ent->s.origin, true);
+			gi.sound(ent, CHAN_AUTO, gi.soundindex(
+				"misc/tele1.wav"), 1, ATTN_NORM, 0);
 		}
 		// otherwise, we cannot
 	}
@@ -140,7 +149,7 @@ vec3_t walldir = {0};
 
 // groundpound
 qboolean groundpound = false;
-qboolean groundpounding = true;
+qboolean groundpounding = false;
 int framesinair = 0; // number of frames in the air left
 
 void saw_cthink(edict_t* ent, usercmd_t* ucmd)
@@ -231,7 +240,7 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 		VectorClear(crouchslide);
 	}
 
-	VectorSet(end, 0, 0, -30);
+	VectorSet(end, 0, 0, -40);
 	VectorMA(end, 1.f, ent->s.origin, end);
 
 	// ground pound
@@ -250,6 +259,13 @@ void saw_cthink(edict_t* ent, usercmd_t* ucmd)
 		if (ent->groundentity)
 		{
 			groundpounding = false;
+
+			// gi.WriteByte(svc_temp_entity);
+			// gi.WriteByte(TE_BFG_BIGEXPLOSION);
+			// gi.WritePosition(ent->s.origin);
+			// gi.multicast(ent->s.origin, true);
+			gi.sound(ent, CHAN_AUTO, gi.soundindex(
+				"tank/thud.wav"), 1, ATTN_NORM, 0);
 		}
 		else
 		{
@@ -264,7 +280,7 @@ void spawn_zombie(vec3_t origin)
 	edict_t* zombie;
 
 	zombie = G_Spawn();
-	zombie->classname = ""; // TODO: find a classname to rock our shit
+	zombie->classname = "monster_soldier";
 	zombie->zombie_fl = true;
 
 	ED_CallSpawn(zombie);
@@ -285,7 +301,7 @@ void saw_init()
 	level.roundnum = 1;
 
 	// for some stupid fucking reason, the music wont loop :(
-	gi.AddCommandString("ogg play IntotheFire.ogg");
+	gi.AddCommandString("ogg play IntotheFire.ogg\n");
 }
 
 // called in G_RunFrame(), runs every .1 seconds!
