@@ -1,6 +1,3 @@
-#include "../../client/header/client.h"
-
-
 #include "saw.h"
 #include "../header/local.h"
 
@@ -9,6 +6,7 @@
 void saw_hud(edict_t* ent)
 {
 	int i;
+	short* nperk;
 
 	if (!ent)
 	{
@@ -20,8 +18,12 @@ void saw_hud(edict_t* ent)
 
 	for (i = 0; i < 5; i++)
 	{
-		ent->client->ps.stats[STAT_SAW_PERKS + i]
-			= ((int*)&ent->client->perks)[i];
+		nperk = (short*)&ent->client->ps.stats + STAT_SAW_PERKS + i;
+		*nperk = ((int*)&ent->client->perks)[i] - level.framenum;
+		if (*nperk < 0)
+		{
+			*nperk = 0;
+		}
 	}
 }
 
@@ -32,7 +34,21 @@ void saw_help(edict_t* ent)
 
 	Com_sprintf(string, sizeof(string),
 		"xv 0 yv 0 picn conback "
-		"xv 0 yv 0 string2 \"Help screen\nsample \""
+		"xv 0 yv 0 cstring2 \"HELP SCREEN AND SHOP MENU!!!\" "
+		"yv 10 string \"In this gamemode, you shall whoop zombie\" "
+		"yv 20 string \"ass with SPELLS!!! There are 5 perks you \" "
+		"yv 30 string \"you can unlock by doing challenges. \" "
+		"yv 40 string \"Below are the items and cost: \" "
+		"yv 50 string \"\" "
+		"yv 70 string \"(2) Spell  2: \" "
+		"yv 80 string \"(3) Spell  3: \" "
+		"yv 90 string \"(4) Spell  4: \" "
+		"yv 100 string \"(5) Spell  5: \" "
+		"yv 110 string \"(6) Spell  6: \" "
+		"yv 120 string \"(7) Spell  7: \" "
+		"yv 130 string \"(8) Spell  8: \" "
+		"yv 140 string \"(9) Spell  9: \" "
+		"yv 150 string \"(0) Spell 10: \" "
 	);
 	gi.WriteByte(svc_layout);
 	gi.WriteString(string);
@@ -96,6 +112,10 @@ qboolean saw_buy_spells(edict_t* ent, gitem_t* it)
 	return true;
 }
 
+#define MAX_DASHES 1
+
+int airdashes = MAX_DASHES;
+
 // check if any custom commands, otherwise return false to ClientCommands()
 qboolean saw_cmds(edict_t* ent)
 {
@@ -107,7 +127,7 @@ qboolean saw_cmds(edict_t* ent)
 	{
 		// air dash
 		// move out plz
-		if (!ent->groundentity)
+		if (!ent->groundentity && airdashes)
 		{
 			vec3_t dir;
 
@@ -115,9 +135,11 @@ qboolean saw_cmds(edict_t* ent)
 			AngleVectors(ent->client->v_angle, dir, NULL, NULL);
 			dir[2] = 0; // dont go up
 			VectorNormalize(dir);
-			VectorMA(ent->velocity, 600.f, dir, ent->velocity);
+			VectorSet(ent->velocity, dir[0] * 600, dir[1] * 600, 50);
 			gi.sound(ent, CHAN_AUTO, gi.soundindex(
 				"world/steam1.wav"), 1, ATTN_NORM, 0);
+
+			airdashes--;
 		}
 	}
 	else if (!Q_stricmp(cmd, "recall"))
@@ -160,10 +182,11 @@ qboolean saw_cmds(edict_t* ent)
 }
 
 // called in ClientThink, separate logic plz
-vec3_t crouchslide; // should be moved to player struct
+vec3_t crouchslide;
 
 // for walljump
 vec3_t walldir = {0};
+qboolean canwalljump = false;
 
 // groundpound
 qboolean groundpound = false;
@@ -209,12 +232,19 @@ void saw_move(edict_t* ent, usercmd_t* ucmd)
 	{
 		VectorMA(ent->s.origin, 10.f, walldir, end); // here for length for sticking on wall
 		walltr = gi.trace(ent->s.origin, ent->mins, ent->maxs, end, ent, CONTENTS_SOLID | CONTENTS_WINDOW );
-		if (walltr.fraction < 1 && ucmd->upmove > 0 && ent->velocity[2] < 0)
+		if (walltr.fraction < 1 && ent->velocity[2] < 0)
 		{
-			vec3_t newvel;
-			VectorSet(newvel, 0, 0, 400);
-			VectorMA(newvel, 300, walltr.plane.normal, newvel);
-			VectorAdd(newvel, ent->velocity, ent->velocity);
+			if (ucmd->upmove > 0 && canwalljump)
+			{
+				vec3_t newvel;
+				VectorSet(newvel, 0, 0, 400);
+				VectorMA(newvel, 300, walltr.plane.normal, newvel);
+				VectorAdd(newvel, ent->velocity, ent->velocity);
+			}
+			else
+			{
+				canwalljump = true;
+			}
 		}
 		else
 		{
@@ -277,10 +307,6 @@ void saw_move(edict_t* ent, usercmd_t* ucmd)
 		{
 			groundpounding = false;
 
-			// gi.WriteByte(svc_temp_entity);
-			// gi.WriteByte(TE_BFG_BIGEXPLOSION);
-			// gi.WritePosition(ent->s.origin);
-			// gi.multicast(ent->s.origin, true);
 			gi.sound(ent, CHAN_AUTO, gi.soundindex(
 				"tank/thud.wav"), 1, ATTN_NORM, 0);
 		}
@@ -289,19 +315,29 @@ void saw_move(edict_t* ent, usercmd_t* ucmd)
 			VectorSet(ent->velocity, 0, 0, -500);
 		}
 	}
+
+	// airdash (reset)
+	if (ent->groundentity)
+	{
+		airdashes = MAX_DASHES + (ent->client->perks.p1 > level.framenum ? 1 : 0);
+	}
 }
 
 void saw_monster_die(edict_t* targ, edict_t* attacker)
 {
 	if (attacker->client && (targ->svflags & SVF_MONSTER) && (targ->deadflag != DEAD_DEAD))
 	{
-		attacker->client->points += 40 + 10 * level.roundnum;
+		attacker->client->points += 50 + 25 * level.roundnum;
+		if (!attacker->groundentity && attacker->client->perks.p1 <= 0)
+		{
+			attacker->client->perks.p1 = level.framenum + 100; // 10 seconds
+			gi.dprintf("EXTRA DASH GRANTED!\n");
+		}
 	}
 }
 
 
 // for processing the game!
-
 int numzombies;
 int maxzombies = 0;
 int zombiesspawned = 0; // in the round
@@ -327,7 +363,7 @@ edict_t* spawn_zombie(edict_t* player)
 	VectorSet(end, 500 * cos(ra), 500 * sin(ra), 0);
 	VectorAdd(player->s.origin,end, end);
 
-	tr = gi.trace(player->s.origin, zombie->mins, zombie->maxs, end, player, CONTENTS_SOLID);
+	tr = gi.trace(player->s.origin, zombie->mins, zombie->maxs, end, player, CONTENTS_SOLID & ~CONTENTS_MONSTER);
 
 	VectorCopy(tr.endpos, zombie->s.origin);
 	zombie->s.origin[2] += 6;
@@ -352,7 +388,8 @@ void saw_init()
 	gi.AddCommandString("ogg play IntotheFire.ogg\n");
 }
 
-// called in ClientThink(), we need to parse an entity :(
+// called in ClientThink()
+// this SHOULD be called in G_RunFrame or something
 void saw_frame(edict_t* player)
 {
 	// zombie stuff
@@ -362,6 +399,8 @@ void saw_frame(edict_t* player)
 	
 	// go through every zombie, update count
 	numzombies = 0;
+
+	// debug: num of clients
 	for (ent = g_edicts; ent < &g_edicts[MAX_EDICTS]; ent++)
 	{
 		if (!ent)
@@ -384,20 +423,18 @@ void saw_frame(edict_t* player)
 	{
 		level.roundnum++;
 		gi.centerprintf(player, "ROUND    %i    FIGHT!", level.roundnum);
-		maxzombies = level.roundnum + 4;
+		maxzombies = level.roundnum + 2;
 		zmframenum = level.framenum + 30;
 		zombiesspawned = 0;
 	}
 	if (zombiesspawned < maxzombies && level.framenum > zmframenum)
 	{
-		zmframenum = level.framenum + 10;
-		spawn_zombie(player);
-		zombiesspawned++;
-	}
-
-	// update perks, using pointer fuckery from class
-	for (int* perk = (int*)&player->client->perks; perk <= &player->client->perks.p5; perk++)
-	{
-
+		if (numzombies < (3 + level.roundnum / 3))
+		{
+			spawn_zombie(player);
+			zombiesspawned++;
+		}
+		// polls every 2 seconds to spawn a zombie or not,
+		zmframenum = level.framenum + 20;
 	}
 }

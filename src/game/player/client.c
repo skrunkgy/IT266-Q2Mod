@@ -2348,8 +2348,8 @@ ClientThink(edict_t *ent, usercmd_t *ucmd)
 	}
 
 	// andrew: hijack client think
-	saw_move(ent, ucmd);
 	saw_frame(ent);
+	saw_move(ent, ucmd);
 }
 
 /*
