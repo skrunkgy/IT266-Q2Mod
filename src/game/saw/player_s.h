@@ -12,5 +12,3 @@ struct perk_s {
 	int p4;
 	int p5;
 } perks;
-
-int regen; // counter for regen

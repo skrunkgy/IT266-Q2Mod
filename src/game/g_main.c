@@ -476,9 +476,6 @@ G_RunFrame(void)
 		G_RunEntity(ent);
 	}
 
-	// andrew: inject frame
-	saw_frame();
-
 	/* see if it is time to end a deathmatch */
 	CheckDMRules();
 

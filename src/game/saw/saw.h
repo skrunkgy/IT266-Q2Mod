@@ -12,11 +12,11 @@
 // hijack.c
 void saw_hud(edict_t* ent);
 void saw_help(edict_t* ent);
-void saw_cthink(edict_t* ent, usercmd_t* ucmd);
+void saw_move(edict_t* ent, usercmd_t* ucmd);
 qboolean saw_buy_spells(edict_t* ent, gitem_t* it);
 qboolean saw_cmds(edict_t* ent);
 void saw_monster_die(edict_t* targ, edict_t* attacker);
 void saw_init();
-void saw_frame();
+void saw_frame(edict_t* player);
 
 #endif // SAW_HIJACK_H

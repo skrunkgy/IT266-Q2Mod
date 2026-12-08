@@ -1,6 +1,8 @@
+#include "../../client/header/client.h"
+
+
 #include "saw.h"
 #include "../header/local.h"
-
 
 
 // update hud stats using statusbar program
@@ -30,12 +32,14 @@ void saw_help(edict_t* ent)
 
 	Com_sprintf(string, sizeof(string),
 		"xv 0 yv 0 picn conback "
-		"xv 0 yv 0 cstring2 \"Help screen\nsample \""
+		"xv 0 yv 0 string2 \"Help screen\nsample \""
 	);
 	gi.WriteByte(svc_layout);
 	gi.WriteString(string);
 	gi.unicast(ent, false);
 }
+
+qboolean unlockshop = false; // should be a cvar...
 
 // check if the player is buying an item, can afford it, etc
 qboolean saw_buy_spells(edict_t* ent, gitem_t* it)
@@ -56,7 +60,7 @@ qboolean saw_buy_spells(edict_t* ent, gitem_t* it)
 	
 	ammo = FindItem(it->ammo);
 
-	if (ent->client->points < ammo->price)
+	if (ent->client->points < ammo->price && !unlockshop)
 	{
 		gi.dprintf("You can't buy this...\n");
 		return true;
@@ -86,23 +90,10 @@ qboolean saw_buy_spells(edict_t* ent, gitem_t* it)
 		G_FreeEdict(it_ent);
 	}
 
+	ent->client->points -= unlockshop ? 0 : it->price;
 	gi.dprintf("CHACHING!\n");
 
 	return true;
-}
-
-// spawn zombie function, not declared
-edict_t* spawn_zombie()
-{
-	edict_t* zombie;
-
-	zombie = G_Spawn();
-	zombie->classname = "monster_soldier";
-
-	ED_CallSpawn(zombie);
-
-	zombie->zombie_fl = true;
-	return zombie;
 }
 
 // check if any custom commands, otherwise return false to ClientCommands()
@@ -148,39 +139,17 @@ qboolean saw_cmds(edict_t* ent)
 		}
 		// otherwise, we cannot
 	}
-	else if (!Q_stricmp(cmd, "sawtest"))
+	else if (!Q_stricmp(cmd, "unlockshop"))
 	{
-		trace_t tr;
-		vec3_t start, end;
-
-		float ra = frandk() * 2 * M_PI;
-
-		VectorSet(start, cos(ra) * 300, sin(ra) * 300, 50);
-		VectorSet(end, 0, 0, -3000);
-
-		VectorAdd(start, ent->s.origin, start);
-		VectorAdd(start, end, end);
-		
-		tr = gi.trace(start, NULL, NULL, end, ent ,MASK_ALL);
-
-		if (tr.fraction < 1)
+		if (!unlockshop)
 		{
-			gi.WriteByte(svc_temp_entity);
-			gi.WriteByte(TE_DEBUGTRAIL);
-			gi.WritePosition(ent->s.origin);
-			gi.WritePosition(tr.endpos);
-			gi.unicast(ent, true);
-
-			edict_t* zm = spawn_zombie();
-			VectorCopy(tr.endpos, zm->s.origin);
-			zm->s.origin[2] += 6;
+			gi.dprintf("CONGRATS! YOU FOUND THE SAWNITE ITEM SHOP TOKEN! SPEND AS YOU PLEASE!\n");
 		}
 		else
 		{
-			gi.dprintf("Did not hit...\n");
+			gi.dprintf("It's already unlocked go play.\n");
 		}
-
-
+		unlockshop = true;
 	}
 	else
 	{
@@ -200,7 +169,7 @@ vec3_t walldir = {0};
 qboolean groundpound = false;
 qboolean groundpounding = false;
 
-void saw_cthink(edict_t* ent, usercmd_t* ucmd)
+void saw_move(edict_t* ent, usercmd_t* ucmd)
 {
 	// general movement shit
 	vec3_t movement, forward, right;
@@ -330,46 +299,69 @@ void saw_monster_die(edict_t* targ, edict_t* attacker)
 	}
 }
 
+
 // for processing the game!
+
+int numzombies;
+int maxzombies = 0;
+int zombiesspawned = 0; // in the round
+int zmframenum = 0;
+
+// spawn zombie function, not declared
+edict_t* spawn_zombie(edict_t* player)
+{
+	edict_t* zombie;
+	trace_t tr;
+	vec3_t end;
+
+	zombie = G_Spawn();
+	zombie->classname = "monster_soldier";
+
+	ED_CallSpawn(zombie);
+
+	zombie->zombie_fl = true;
+	zombie->s.effects |= EF_FLAG1;
+
+	float ra = frandk() * 2 * M_PI;
+
+	VectorSet(end, 500 * cos(ra), 500 * sin(ra), 0);
+	VectorAdd(player->s.origin,end, end);
+
+	tr = gi.trace(player->s.origin, zombie->mins, zombie->maxs, end, player, CONTENTS_SOLID);
+
+	VectorCopy(tr.endpos, zombie->s.origin);
+	zombie->s.origin[2] += 6;
+
+	// effect
+	gi.WriteByte(svc_temp_entity);
+	gi.WriteByte(TE_BFG_EXPLOSION);
+	gi.WritePosition(zombie->s.origin);
+	gi.multicast(zombie->s.origin, true);
+
+	return zombie;
+}
+
 // called in SpawnEntities()
 void saw_init()
 {
-	level.roundnum = 1;
+	level.roundnum = 0;
+	zmframenum = level.framenum + 40;
 
 	// for some stupid fucking reason, the music wont loop :(
 	gi.cvar_set("ogg_shuffle", "0");
 	gi.AddCommandString("ogg play IntotheFire.ogg\n");
 }
 
-// called in G_RunFrame(), runs every .1 seconds!
-void saw_frame()
+// called in ClientThink(), we need to parse an entity :(
+void saw_frame(edict_t* player)
 {
-	// player stuff
-	gclient_t* player;
-
 	// zombie stuff
 	edict_t* ent;
 
-	// game process stuff
-	// trace_t tr;
-
-	player = game.clients; // assume our player is the only client
-	if (!player)
-	{
-		return;
-	}
-
-	// update perks, using pointer fuckery from class
-	for (int* perk = (int*)&player->perks; perk <= &player->perks.p5; perk++)
-	{
-
-	}
-
 	// process the gamemode
-	// TODO: ...
-
-	// // go through every zombie, update count
-	level.zombies = 0;
+	
+	// go through every zombie, update count
+	numzombies = 0;
 	for (ent = g_edicts; ent < &g_edicts[MAX_EDICTS]; ent++)
 	{
 		if (!ent)
@@ -378,15 +370,34 @@ void saw_frame()
 		}
 		if (ent->zombie_fl)
 		{
-			level.zombies++;
-
-			// particle to show it is a zombie?
-			gi.WriteByte(svc_temp_entity);
-			gi.WriteByte(TE_PARASITE_ATTACK);
-			gi.WriteShort(ent - g_edicts);
-			gi.WritePosition(ent->s.origin);
-			gi.WritePosition(ent->s.origin);
-			gi.multicast(ent->s.origin, MULTICAST_PVS);
+			if (ent->deadflag == DEAD_DEAD)
+			{
+				ent->zombie_fl = false;
+				ent->s.effects &= ~EF_FLAG1;
+				continue;
+			}
+			numzombies++;
 		}
+	}
+	
+	if (zombiesspawned == maxzombies && numzombies == 0 && level.framenum > zmframenum)
+	{
+		level.roundnum++;
+		gi.centerprintf(player, "ROUND    %i    FIGHT!", level.roundnum);
+		maxzombies = level.roundnum + 4;
+		zmframenum = level.framenum + 30;
+		zombiesspawned = 0;
+	}
+	if (zombiesspawned < maxzombies && level.framenum > zmframenum)
+	{
+		zmframenum = level.framenum + 10;
+		spawn_zombie(player);
+		zombiesspawned++;
+	}
+
+	// update perks, using pointer fuckery from class
+	for (int* perk = (int*)&player->client->perks; perk <= &player->client->perks.p5; perk++)
+	{
+
 	}
 }
