@@ -323,15 +323,31 @@ void saw_move(edict_t* ent, usercmd_t* ucmd)
 	}
 }
 
+
+// this circular array works backwards, so the "head" is the last entry
+int streakframes[3] = {0}; // circular array
+int head = 0; // points to head of array
+
 void saw_monster_die(edict_t* targ, edict_t* attacker)
 {
 	if (attacker->client && (targ->svflags & SVF_MONSTER) && (targ->deadflag != DEAD_DEAD))
 	{
 		attacker->client->points += 50 + 25 * level.roundnum;
-		if (!attacker->groundentity && attacker->client->perks.p1 <= 0)
+
+		// airdash perk
+		if (!attacker->groundentity && attacker->client->perks.p1 <= level.framenum)
 		{
 			attacker->client->perks.p1 = level.framenum + 100; // 10 seconds
 			gi.dprintf("EXTRA DASH GRANTED!\n");
+		}
+		
+		// damage boost perk
+		streakframes[head] = level.framenum;
+		head = (head + 1) % 3;
+		if (level.framenum - streakframes[head] <= 50 && streakframes[head] != 0)
+		{
+			attacker->client->perks.p2 = level.framenum + 50;
+			gi.dprintf("DAMAGE BOOST GRANTED\n");
 		}
 	}
 }

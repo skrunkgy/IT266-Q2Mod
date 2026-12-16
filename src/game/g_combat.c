@@ -600,6 +600,13 @@ T_Damage(edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 		knockback = 0;
 	}
 
+	// andrew: damage multipler (mostly copied)
+	if (!(dflags & DAMAGE_RADIUS) && (targ->svflags & SVF_MONSTER) &&
+		(attacker->client) && (targ->health > 0) && attacker->client->perks.p2 - level.framenum >= 0)
+	{
+		damage *= 3;
+	}
+
 	/* figure momentum add */
 	if (!(dflags & DAMAGE_NO_KNOCKBACK) &&
 		(targ->movetype != MOVETYPE_NONE) &&
