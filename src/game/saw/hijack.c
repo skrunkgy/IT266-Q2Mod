@@ -279,7 +279,7 @@ void saw_move(edict_t* ent, usercmd_t* ucmd)
 
 			VectorNormalize(movement);
 
-			VectorMA(ent->velocity, 400.f, movement, crouchslide);
+			VectorMA(ent->velocity, (ent->client->perks.p3 >= level.framenum) ? 600.f : 400.f, movement, crouchslide);
 		}
 	}
 	else
@@ -348,6 +348,13 @@ void saw_monster_die(edict_t* targ, edict_t* attacker)
 		{
 			attacker->client->perks.p2 = level.framenum + 50;
 			gi.dprintf("DAMAGE BOOST GRANTED\n");
+		}
+
+		// crouch slide perk
+		if (VectorLengthSquared(crouchslide) && attacker->client->perks.p3 < level.framenum)
+		{
+			attacker->client->perks.p3 = level.framenum + 50;
+			gi.dprintf("SUPER SLIDE GRANTED\n");
 		}
 	}
 }
