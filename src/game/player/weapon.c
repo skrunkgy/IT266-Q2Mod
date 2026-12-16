@@ -28,6 +28,8 @@
 #include "../monster/misc/player.h"
 #include <limits.h>
 
+#include "../saw/spells.c"
+
 #define PLAYER_NOISE_SELF 0
 #define PLAYER_NOISE_IMPACT 1
 
@@ -1171,7 +1173,7 @@ Weapon_Blaster(edict_t *ent)
 	}
 
 	Weapon_Generic(ent, 4, 8, 52, 55, pause_frames,
-			fire_frames, Weapon_Blaster_Fire);
+			fire_frames, saw_spell1_fire);
 }
 
 static void

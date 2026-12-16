@@ -19,4 +19,7 @@ void saw_monster_die(edict_t* targ, edict_t* attacker);
 void saw_init();
 void saw_frame(edict_t* player);
 
+// spells.c
+void saw_spell1(edict_t *ent);
+
 #endif // SAW_HIJACK_H

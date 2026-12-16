@@ -328,16 +328,23 @@ void saw_move(edict_t* ent, usercmd_t* ucmd)
 int streakframes[3] = {0}; // circular array
 int head = 0; // points to head of array
 
+int nonstopkills = 0; // based on movement, reset when players horizontal movement is 0
+
 void saw_monster_die(edict_t* targ, edict_t* attacker)
 {
+	if (!attacker->client)
+	{
+		return;
+	}
+
 	if (attacker->client && (targ->svflags & SVF_MONSTER) && (targ->deadflag != DEAD_DEAD))
 	{
-		attacker->client->points += 50 + 25 * level.roundnum;
+		attacker->client->points += (50 + 25 * level.roundnum) * (attacker->client->perks.p5 > level.framenum ? 1.5 : 1.0);
 
 		// airdash perk
 		if (!attacker->groundentity && attacker->client->perks.p1 <= level.framenum)
 		{
-			attacker->client->perks.p1 = level.framenum + 100; // 10 seconds
+			attacker->client->perks.p1 = level.framenum + 50; // 10 seconds
 			gi.dprintf("EXTRA DASH GRANTED!\n");
 		}
 		
@@ -356,6 +363,22 @@ void saw_monster_die(edict_t* targ, edict_t* attacker)
 			attacker->client->perks.p3 = level.framenum + 50;
 			gi.dprintf("SUPER SLIDE GRANTED\n");
 		}
+
+		// health regen
+		if (attacker->health < 50 && attacker->client->perks.p4 < level.framenum)
+		{
+			attacker->client->perks.p4 = level.framenum + 50;
+			gi.dprintf("HEALTH REGEN GRANTED\n");
+		}
+
+		// points mult
+		if (nonstopkills >= 5 &&  attacker->client->perks.p5 < level.framenum)
+		{
+			attacker->client->perks.p5 = level.framenum + 50;
+			gi.dprintf("POINT MULT GRANTED\n");
+		}
+
+		nonstopkills++;
 	}
 }
 
@@ -459,5 +482,22 @@ void saw_frame(edict_t* player)
 		}
 		// polls every 2 seconds to spawn a zombie or not,
 		zmframenum = level.framenum + 20;
+	}
+
+	// give player health if perk activated
+	if (player->client->perks.p4 > level.framenum && player->health < 100)
+	{
+		if ((player->client->perks.p4 - level.framenum) % 5 == 0 )
+		{
+			player->health++;
+		}
+	}
+
+	// check player velocity, if zero reset top
+	vec3_t movement;
+	VectorSet(movement, player->velocity[0], player->velocity[1], 0);
+	if (!VectorLengthSquared(movement))
+	{
+		nonstopkills = 0;
 	}
 }

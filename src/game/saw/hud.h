@@ -8,25 +8,25 @@
 // perks
 "xl 120 yb -120 "
 "if 22 "
-"	string \"[]\" "
+"	string \"[A]\" "
 "endif "
 
-"xl 135 "
+"xl 140 "
 "if 23 "
-"	string \"[]\" "
+"	string \"[D]\" "
 "endif "
 
-"xl 150 "
+"xl 160 "
 "if 24 "
-"	string \"[]\" "
-"endif "
-
-"xl 165 "
-"if 25 "
-"	string \"[]\" "
+"	string \"[S]\" "
 "endif "
 
 "xl 180 "
+"if 25 "
+"	string \"[H]\" "
+"endif "
+
+"xl 200 "
 "if 26 "
-"	string \"[]\" "
+"	string \"[P]\" "
 "endif "

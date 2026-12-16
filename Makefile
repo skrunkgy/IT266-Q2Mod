@@ -997,8 +997,7 @@ GAME_OBJS_ = \
 	src/game/player/view.o \
 	src/game/player/weapon.o \
 	src/game/savegame/savegame.o \
-	src/game/saw/*.o # andrew: all object files have a .c counter part
-	
+	src/game/saw/hijack.o  # andrew: put our source files here
 # ----------
 
 # Used by the client
