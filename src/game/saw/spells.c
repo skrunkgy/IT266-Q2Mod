@@ -138,13 +138,164 @@ void saw_spell5(edict_t* ent)
 				}
 				if (ents->svflags & SVF_MONSTER && ents->enemy)
 				{
-					gi.dprintf("found something, %s\n", ents->classname);
 					tr.ent->enemy = ents;
 					break;
 				}
 			}
 		}
 	}
+
+	ent->client->pers.inventory[ent->client->ammo_index]--;
+	ent->client->ps.gunframe++;
+}
+
+// blackhole (gerenade launcher)
+// will almost copy the thing, but alter the behavior
+void suck(edict_t* ent)
+{
+	edict_t* r_ent = NULL;
+	if (level.time > ent->random)
+	{
+		G_FreeEdict(ent);
+		return;
+	}
+
+	while ((r_ent = findradius(r_ent, ent->s.origin, 1000.f)) != NULL)
+	{
+		if (r_ent == ent)
+		{
+			continue;
+		}
+		if (r_ent->svflags & SVF_MONSTER)
+		{
+			gi.dprintf("find\n");
+			// suck.
+			vec3_t dir;
+			VectorSubtract(ent->s.origin, r_ent->s.origin, dir);
+
+			float length = VectorNormalize(dir);
+			if (length == 0) length = 1;
+
+			VectorMA(r_ent->velocity, 10000.f / length, dir, r_ent->velocity);
+		}
+	}
+
+	ent->nextthink = level.time + .1f;
+}
+
+void saw_spell6(edict_t* ent)
+{
+	edict_t *grenade;
+	vec3_t forward, right, up;
+
+	vec3_t offset;
+	vec3_t start;
+
+	if (!ent)
+	{
+		return;
+	}
+
+	VectorSet(offset, 8, 8, ent->viewheight - 8);
+	AngleVectors(ent->client->v_angle, forward, right, up);
+	G_ProjectSource(ent->s.origin, offset, forward, right, start);
+
+	VectorScale(forward, -2, ent->client->kick_origin);
+	ent->client->kick_angles[0] = -1;
+
+	grenade = G_Spawn();
+	VectorCopy(start, grenade->s.origin);
+	VectorScale(forward, 500.f, grenade->velocity);
+	VectorMA(grenade->velocity, 200 + crandom() * 10.0, up, grenade->velocity);
+	VectorMA(grenade->velocity, crandom() * 10.0, right, grenade->velocity);
+	VectorSet(grenade->avelocity, 300, 300, 300);
+	grenade->movetype = MOVETYPE_BOUNCE;
+	grenade->clipmask = MASK_SHOT;
+	grenade->solid = SOLID_BBOX;
+	grenade->s.effects |= EF_GRENADE;
+	VectorClear(grenade->mins);
+	VectorClear(grenade->maxs);
+	grenade->s.modelindex = gi.modelindex("models/objects/grenade/tris.md2");
+	grenade->owner = ent;
+	grenade->nextthink = level.time + .15f;
+	grenade->think = suck;
+	grenade->classname = "grenade";
+
+	grenade->random = level.time + 5.f; // 10 seconds until despawn, idk what random is used for tho
+
+	gi.linkentity(grenade);
+
+	ent->client->pers.inventory[ent->client->ammo_index]--;
+	ent->client->ps.gunframe++;
+}
+
+// poison spell (rocket launcher)
+// also copying, just modifying explosion
+
+void poison(edict_t *ent, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+{
+	edict_t* r_ent = NULL;
+
+	while ((r_ent = findradius(r_ent, ent->s.origin, 300.f)) != NULL)
+	{
+		if (r_ent == ent)
+		{
+			continue;
+		}
+		if (r_ent->svflags & SVF_MONSTER)
+		{
+			r_ent->gravity = .1;
+			r_ent->velocity[2] = 500.f;
+		}
+	}
+
+	G_FreeEdict(ent);
+}
+
+void saw_spell7(edict_t* ent)
+{
+
+	edict_t *rocket;
+	vec3_t forward, right, up;
+
+	vec3_t offset;
+	vec3_t start;
+
+	if (!ent)
+	{
+		return;
+	}
+
+	VectorSet(offset, 8, 8, ent->viewheight - 8);
+	AngleVectors(ent->client->v_angle, forward, right, up);
+	G_ProjectSource(ent->s.origin, offset, forward, right, start);
+
+	VectorScale(forward, -2, ent->client->kick_origin);
+	ent->client->kick_angles[0] = -1;
+
+	rocket = G_Spawn();
+	VectorCopy(start, rocket->s.origin);
+	VectorCopy(forward, rocket->movedir);
+	vectoangles(forward, rocket->s.angles);
+	VectorScale(forward, 800.f, rocket->velocity);
+	rocket->movetype = MOVETYPE_FLYMISSILE;
+	rocket->clipmask = MASK_SHOT;
+	rocket->solid = SOLID_BBOX;
+	rocket->s.effects |= EF_ROCKET;
+	VectorClear(rocket->mins);
+	VectorClear(rocket->maxs);
+	rocket->s.modelindex = gi.modelindex("models/objects/rocket/tris.md2");
+	rocket->owner = ent;
+	rocket->touch = poison;
+	rocket->nextthink = level.time + 10.f;
+	rocket->think = G_FreeEdict;
+	rocket->dmg = 0;
+	rocket->radius_dmg = 0;
+	rocket->dmg_radius = 0;
+	rocket->s.sound = gi.soundindex("weapons/rockfly.wav");
+	rocket->classname = "rocket";
+
+	gi.linkentity(rocket);
 
 	ent->client->pers.inventory[ent->client->ammo_index]--;
 	ent->client->ps.gunframe++;

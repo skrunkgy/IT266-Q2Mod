@@ -358,7 +358,7 @@ void saw_monster_die(edict_t* targ, edict_t* attacker)
 		}
 
 		// points mult
-		if (nonstopkills >= 5 &&  attacker->client->perks.p5 < level.framenum)
+		if (nonstopkills >= 5 && attacker->client->perks.p5 < level.framenum)
 		{
 			attacker->client->perks.p5 = level.framenum + 50;
 			gi.dprintf("POINT MULT GRANTED\n");

@@ -1022,7 +1022,7 @@ Weapon_GrenadeLauncher(edict_t *ent)
 	static int fire_frames[] = {6, 0};
 
 	Weapon_Generic(ent, 5, 16, 59, 64, pause_frames,
-			fire_frames, weapon_grenadelauncher_fire);
+			fire_frames, saw_spell6);
 }
 
 /* ====================================================================== */
@@ -1085,7 +1085,7 @@ Weapon_RocketLauncher(edict_t *ent)
 	static int fire_frames[] = {5, 0};
 
 	Weapon_Generic(ent, 4, 12, 50, 54, pause_frames,
-			fire_frames, Weapon_RocketLauncher_Fire);
+			fire_frames, saw_spell7);
 }
 
 /* ====================================================================== */
