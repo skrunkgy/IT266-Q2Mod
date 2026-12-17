@@ -33,14 +33,14 @@
 	"a_bullets", // icon
 	"spell3",
 	3,
-	10, // default number of ammo
+	8, // default number of ammo
 	NULL,
 	IT_AMMO,
 	0,
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	300	// cost
 },
 
 {
@@ -165,14 +165,14 @@
 	"a_bullets", // icon
 	"spell9",
 	3,
-	10, // default number of ammo
+	5, // default number of ammo
 	NULL,
 	IT_AMMO,
 	0,
 	NULL,
 	AMMO_BULLETS,
 	"",
-	50	// cost
+	800	// cost
 },
 
 {

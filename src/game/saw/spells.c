@@ -71,6 +71,37 @@ void saw_spell2(edict_t* ent)
 	ent->client->ps.gunframe++;
 }
 
+// break spell (super shotgun)
+void saw_spell3(edict_t* ent)
+{
+	edict_t* r_ents = NULL;
+	while ((r_ents = findradius(r_ents, ent->s.origin, 500)) != NULL)
+	{
+		if (r_ents == ent)
+		{
+			continue;
+		}
+		if (r_ents->svflags & SVF_MONSTER)
+		{
+			// apply a force away from everybody
+			vec3_t dir;
+			float distance;
+			VectorSubtract(r_ents->s.origin, ent->s.origin, dir);
+			distance = VectorLength(dir);
+			dir[2] = 0;
+			VectorNormalize(dir);
+
+			VectorScale(dir, 70000.f / distance, dir);
+			dir[2] = 200.f;
+
+			VectorCopy(dir, r_ents->velocity);
+		}
+	}
+
+	ent->client->pers.inventory[ent->client->ammo_index]--;
+	ent->client->ps.gunframe++;
+}
+
 // freeze spell (smg)
 void saw_spell4(edict_t* ent)
 {
@@ -321,7 +352,7 @@ void saw_spell8(edict_t* ent)
 
 	AngleVectors(ent->client->v_angle, forward, right, NULL);
 	VectorCopy(ent->s.origin, start);
-	VectorSet(start, start[0], start[1], start[2] + 10.f);
+	start[2] += 10.f;
 
 	if (!ent)
 	{
@@ -340,7 +371,7 @@ void saw_spell8(edict_t* ent)
 	VectorCopy(start, bolt->s.old_origin);
 	vectoangles(forward, bolt->s.angles);
 	VectorScale(forward, 500.f, bolt->velocity);
-	VectorSet(bolt->velocity, bolt->velocity[0], bolt->velocity[1], bolt->velocity[2] + 100.f);
+	bolt->velocity[2] += 100.f;
 	bolt->movetype = MOVETYPE_TOSS;
 	bolt->clipmask = MASK_SHOT;
 	bolt->solid = SOLID_BBOX;
@@ -367,6 +398,54 @@ void saw_spell8(edict_t* ent)
 	{
 		ent->client->ps.gunframe = 21;
 	}
+	ent->client->ps.gunframe++;
+}
+
+// prop spell (rail gun)
+void saw_spell9(edict_t* ent)
+{
+	vec3_t forward, right;
+	vec3_t offset;
+	vec3_t start, end;
+	trace_t tr;
+
+	AngleVectors(ent->client->v_angle, forward, right, NULL);
+	VectorSet(offset, 24, 8, ent->viewheight - 8);
+
+	G_ProjectSource(ent->s.origin, offset, forward, right, start);
+	VectorMA(start, 1000.f, forward, end);
+	
+	tr = gi.trace(start, NULL, NULL, end, ent, MASK_ALL);
+
+	if (tr.fraction < 1)
+	{
+		gi.WriteByte(svc_temp_entity);
+		gi.WriteByte(TE_RAILTRAIL);
+		gi.WritePosition(tr.endpos);
+		gi.WritePosition(start);
+		gi.multicast(ent->s.origin, MULTICAST_PVS);
+		if (tr.ent->takedamage && tr.ent->svflags & SVF_MONSTER)
+		{
+			// turn them into a random object
+			edict_t* prop;
+			vec3_t origin;
+			VectorCopy(tr.ent->s.origin, origin);
+			
+			G_FreeEdict(tr.ent);
+			
+			prop = G_Spawn();
+			prop->classname = "misc_explobox";
+			prop->dmg = 200;
+
+			prop->svflags |= SVF_MONSTER;
+
+			VectorCopy(origin, prop->s.origin);
+			
+			ED_CallSpawn(prop);
+		}
+	}
+
+	ent->client->pers.inventory[ent->client->ammo_index]--;
 	ent->client->ps.gunframe++;
 }
 
