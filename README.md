@@ -2,7 +2,7 @@
 
 In this mod, you play as a Sick Ass Wizard, who is given new movement abilities and the ability to cast spells. This game will feature 10 spells that are unlocked with points, monsters spawning in waves, and perks you can unlock by doing combat challenges!
 
-The shop can be accessed via the help screen, which also has more info on the game.
+The shop can be accessed via the help screen (F1), which also shows the costs and simple objective of the game.
 
 ## Building
 

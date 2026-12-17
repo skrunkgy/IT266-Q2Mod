@@ -1,104 +1,16 @@
-# IDEAS
-Courtesy of Gurt Games top Game Designers
-
-## Spell ideas (NEED 10)
-
-ZAP SPELL
-- replaces default blaster
-- hitscan
-- blue lightning
-
-FART SPELL
-- Emits from behind player. If in air, grants air boost
-
-KNIFEY KNIFEY SPELL
-- short range, essentially a shank
-- backstabs do more damage
-
-PISS SPELL
-- A bunch of piss particles emit
-- maybe make the enemy yellow somehow? (texture swap?)
-- possibly make disoriented until piss wears off
-
-POISON SPELL
-- Radius spell
-- entities who get hit will lose damage over time (not area effect, poison sticks with them)
-
-FREEZE SPELL
-- hit scan, big cool down
-- enemy cant move for a bit
-
-BLACKHOLE SPELL
-- slow moving blackhole
-- enemies get sucked in towards blackhole
-
-LEVITATING SPELL
-- enemies in range will start levitating
-- also stop moving
-- hella expensive
-
-FIRE WALL SPELL
-- like phoenix, starts making a firewall
-- change trajectory with looking?
-
-GAMBLE SPELL
-- gamble your points
-- if win, win back quadruple amount it cost
-- if lost, just waste how ever much it costs
-- "+" and "-" dictate chances, higher risk = higher reward
-- hud component
-
-
-## Movement abilities (NEED 5)
-
-AIR DASH
-- while in air, can boost forward
-
-WALL JUMP
-- while next to wall, begins sliding down
-- while touching wall, can kick off wall
-
-GROUND SLAM
-- freeze in place, start moving down fast
-- sends entities in the air, deals some damage
-
-CROUCH SLIDE
-- when crouched and holding shift, start moving forward
-- ultrakill inspired
-
-STEP BACK
-- cool down
-- travel to previous spot
-
-BULL CHARGE
-- keep charging, cannot stop once started (until timer runs out)
-- knocks entity, also does damage
-
-
-## Perks (need 5)
-- unlocked via challenges, grant a perk for some time
-
-DAMAGE MULTIPLIER
-- grants extra damage (by multiplying)
-- CHALLENGE: kill X enemies without stopping
-
-POINTS MULTIPLIER
-- extra points rewarded
-- CHALLENGE: kill X enemies in Y time
-
-EXTRA AIR DASH
-- mid air dash has one more charge
-- CHALLENGE: kill X airborn enemies
-
-HEALTH REGEN
-- slowly regenerate health
-- CHALLENGE: kill X enemies while under Y health
-
-CAST SPEED
-- firerate of spells are faster
-- CHALLENGE: kill X enemies with different spells
-
 ## NOTES FOR PRESENTATION
+
+10 weapons:
+- Zap spell: generic zap, hitscan
+- shank spell: close range, extra damage if backstab
+- force spell: apply force that makes enemies go away
+- freeze spell: temporarily freeze enemy
+- convert spell: make an enemy target another enemy
+- blackhole spell: shoot a projectile that sucks enemies
+- levitate spell: upon impact, surrounding enemies lose gravity, go up
+- piss spell: ... does very minimal damage... yellow...
+- prop spell: turns enemy into exploding barrel (still get points!)
+- lottery spell: GAMBLE GAMBLE GAMBLE!!!! WHAT KIND OF MOD WOULD THIS BE WITH NO GAMBLING???!!
 
 5 perks:
 - Extra air dash, achieved by killing an enemy while airborne

@@ -437,7 +437,7 @@ void saw_spell9(edict_t* ent)
 			prop->classname = "misc_explobox";
 			prop->dmg = 200;
 
-			prop->svflags |= SVF_MONSTER;
+			prop->svflags |= SVF_MONSTER; // so we get points if we kill it?
 
 			VectorCopy(origin, prop->s.origin);
 			
