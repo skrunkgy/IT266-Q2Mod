@@ -1995,7 +1995,7 @@ static const gitem_t gameitemlist[] = {
 		"models/weapons/g_hyperb/tris.md2", EF_ROTATE,
 		"models/weapons/v_hyperb/tris.md2",
 		"w_hyperblaster",
-		"Temp Spell 8",
+		"PISS SPELL",
 		0,
 		1,
 		"spell8",

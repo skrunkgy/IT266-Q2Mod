@@ -15,7 +15,7 @@
 					"yv 100 string \"(5) CONVERT SPELL:         800\" "				\
 					"yv 110 string \"(6) BLACKHOLE SPELL:       800\" "				\
 					"yv 120 string \"(7) LEVITATE SPELL:        300\" "				\
-					"yv 130 string \"(8) Spell  8:                0\" "				\
+					"yv 130 string \"(8) PISS SPELL:             50\" "				\
 					"yv 140 string \"(9) Spell  9:                0\" "				\
 					"yv 150 string \"(0) LOTTERY SPELL:        1000\" "				\
 

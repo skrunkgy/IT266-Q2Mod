@@ -1276,7 +1276,7 @@ void
 Weapon_HyperBlaster(edict_t *ent)
 {
 	static int pause_frames[] = {0};
-	static int fire_frames[] = {6, 7, 8, 9, 10, 11, 0};
+	static int fire_frames[] = {6, 0};
 
 	if (!ent)
 	{
@@ -1284,7 +1284,7 @@ Weapon_HyperBlaster(edict_t *ent)
 	}
 
 	Weapon_Generic(ent, 5, 20, 49, 53, pause_frames,
-			fire_frames, Weapon_HyperBlaster_Fire);
+			fire_frames, saw_spell8);
 }
 
 /* ====================================================================== */

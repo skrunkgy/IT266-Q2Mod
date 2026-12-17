@@ -301,6 +301,75 @@ void saw_spell7(edict_t* ent)
 	ent->client->ps.gunframe++;
 }
 
+// piss spell (hyperblaster)
+
+void piss(edict_t *ent, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+{
+	if (other->takedamage)
+	{
+		T_Damage(other, ent, ent->owner, vec3_origin, ent->s.origin, plane->normal, 1, 0, DAMAGE_YES, MOD_HIT);
+	}
+	G_FreeEdict(ent);
+}
+
+void saw_spell8(edict_t* ent)
+{
+	vec3_t forward, right;
+	vec3_t start;
+	
+	edict_t *bolt;
+
+	AngleVectors(ent->client->v_angle, forward, right, NULL);
+	VectorCopy(ent->s.origin, start);
+	VectorSet(start, start[0], start[1], start[2] + 10.f);
+
+	if (!ent)
+	{
+		return;
+	}
+
+	bolt = G_Spawn();
+	bolt->svflags = SVF_DEADMONSTER;
+
+	/* yes, I know it looks weird that projectiles are deadmonsters
+	   what this means is that when prediction is used against the object
+	   (blaster/hyperblaster shots), the player won't be solid clipped against
+	   the object.  Right now trying to run into a firing hyperblaster
+	   is very jerky since you are predicted 'against' the shots. */
+	VectorCopy(start, bolt->s.origin);
+	VectorCopy(start, bolt->s.old_origin);
+	vectoangles(forward, bolt->s.angles);
+	VectorScale(forward, 500.f, bolt->velocity);
+	VectorSet(bolt->velocity, bolt->velocity[0], bolt->velocity[1], bolt->velocity[2] + 100.f);
+	bolt->movetype = MOVETYPE_TOSS;
+	bolt->clipmask = MASK_SHOT;
+	bolt->solid = SOLID_BBOX;
+	bolt->s.effects |= EF_HYPERBLASTER;
+	bolt->s.renderfx |= RF_NOSHADOW;
+	VectorClear(bolt->mins);
+	VectorClear(bolt->maxs);
+	bolt->s.modelindex = gi.modelindex("models/objects/laser/tris.md2");
+	bolt->s.sound = gi.soundindex("misc/lasfly.wav");
+	bolt->owner = ent;
+	bolt->touch = piss;
+	bolt->nextthink = level.time + 2;
+	bolt->think = G_FreeEdict;
+	bolt->dmg = 1;
+	bolt->classname = "bolt";
+
+	bolt->spawnflags = 1;
+
+	gi.linkentity(bolt);
+
+	ent->client->pers.inventory[ent->client->ammo_index]--;
+
+	if (ent->client->ps.gunframe == 6)
+	{
+		ent->client->ps.gunframe = 21;
+	}
+	ent->client->ps.gunframe++;
+}
+
 // lottery spell (BFG)
 void saw_spell10(edict_t* ent)
 {
