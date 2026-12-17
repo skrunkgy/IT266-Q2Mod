@@ -9,10 +9,10 @@
 					"yv 30 string \"you can unlock by doing challenges. \" "		\
 					"yv 40 string \"Below are the items and cost: \" "				\
 					"yv 50 string \"\" "											\
-					"yv 70 string \"(2) Spell  2: 100\" "							\
-					"yv 80 string \"(3) Spell  3: 100\" "							\
-					"yv 90 string \"(4) Spell  4: 100\" "							\
-					"yv 100 string \"(5) Spell  5: 100\" "							\
+					"yv 70 string \"(2) SHANK SPELL: 200\" "							\
+					"yv 80 string \"(3) Spell  3: 0\" "							\
+					"yv 90 string \"(4) FREEZE SPELL  4: 500\" "							\
+					"yv 100 string \"(5) CONVERT SPELL: 800\" "							\
 					"yv 110 string \"(6) Spell  6: 100\" "							\
 					"yv 120 string \"(7) Spell  7: 100\" "							\
 					"yv 130 string \"(8) Spell  8: 100\" "							\

@@ -2,10 +2,14 @@
 
 In this mod, you play as a Sick Ass Wizard, who is given new movement abilities and the ability to cast spells. This game will feature 10 spells that are unlocked with points, monsters spawning in waves, and perks you can unlock by doing combat challenges!
 
-The welcome screen will provide some pointers.
+The shop can be accessed via the help screen, which also has more info on the game.
+
+## Building
+
+The source code here has only been tested with Linux. Build instructions can be found in the "docs" folder. Building will provide the binaries for the executable, game.so, and dedicated server. Game files will need to be provided manually.
 
 ## Installing
 
-THE PROVIDED BINARY ONLY WORKS ON LINUX!!!! IF YOU NERDS WANT TO USE WINDOWS, COMPILE IT YOURSELF, AND EVEN THEN IT IS NOT GUARANTEED TO WORK ON REGULAR QUAKE 2 DISTRIBUTIONS SINCE THIS IS FOR YAMAGI.
+With the Yamagi build, insert the contents of "sawstuff" into a new folder in the game directory. When built, the "game.so" file should be located in "release/baseq2/", and should be moved to the new folder.
 
-Make a folder in the Quake 2 directory called `SAW`, and then put the binary into that folder. After that, run the binary with the `+set game SAW` to run the mod. If you are on linux, use the `run.sh` file to automatically launch it (make sure the QUAKE2DIR variable is set)
+There is a script that automatically copies the folder and binary into the game directory with the folder name SAW, and then runs it.

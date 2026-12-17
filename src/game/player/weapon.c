@@ -1401,16 +1401,19 @@ Machinegun_Fire(edict_t *ent)
 void
 Weapon_Machinegun(edict_t *ent)
 {
-	static int pause_frames[] = {23, 45, 0};
-	static int fire_frames[] = {4, 5, 0};
+	// static int pause_frames[] = {23, 45, 0};
+	// static int fire_frames[] = {4, 5, 0};
+	
+	static int pause_frames[] = {19, 32, 0};
+	static int fire_frames[] = {4, 0};
 
 	if (!ent)
 	{
 		return;
 	}
 
-	Weapon_Generic(ent, 3, 5, 45, 49, pause_frames,
-			fire_frames, Machinegun_Fire);
+	Weapon_Generic(ent, 3, 15, 45, 49, pause_frames,
+			fire_frames, saw_spell4);
 }
 
 static void
@@ -1570,14 +1573,14 @@ void
 Weapon_Chaingun(edict_t *ent)
 {
 	static int pause_frames[] = {38, 43, 51, 61, 0};
-	static int fire_frames[] = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 0};
+	static int fire_frames[] = {5, 0};
 
 	if (!ent)
 	{
 		return;
 	}
 
-	Weapon_Generic(ent, 4, 31, 61, 64, pause_frames, fire_frames, Chaingun_Fire);
+	Weapon_Generic(ent, 4, 31, 61, 64, pause_frames, fire_frames, saw_spell5);
 }
 
 /* ====================================================================== */

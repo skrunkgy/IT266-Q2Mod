@@ -71,6 +71,85 @@ void saw_spell2(edict_t* ent)
 	ent->client->ps.gunframe++;
 }
 
+// freeze spell (smg)
+void saw_spell4(edict_t* ent)
+{
+	vec3_t forward, right;
+	vec3_t offset;
+	vec3_t start, end;
+	trace_t tr;
+
+	AngleVectors(ent->client->v_angle, forward, right, NULL);
+	VectorSet(offset, 24, 8, ent->viewheight - 8);
+
+	G_ProjectSource(ent->s.origin, offset, forward, right, start);
+	VectorMA(start, 1000.f, forward, end);
+	
+	tr = gi.trace(start, NULL, NULL, end, ent, MASK_ALL);
+
+	if (tr.fraction < 1)
+	{
+		gi.WriteByte(svc_temp_entity);
+		gi.WriteByte(TE_RAILTRAIL);
+		gi.WritePosition(tr.endpos);
+		gi.WritePosition(start);
+		gi.multicast(ent->s.origin, MULTICAST_PVS);
+		if (tr.ent->svflags & SVF_MONSTER)
+		{
+			tr.ent->nextthink = level.time + 5.0f;
+		}
+	}
+
+	ent->client->pers.inventory[ent->client->ammo_index]--;
+	ent->client->ps.gunframe++;
+}
+
+// friend spell (chaingun)
+void saw_spell5(edict_t* ent)
+{
+	vec3_t forward, right;
+	vec3_t offset;
+	vec3_t start, end;
+	trace_t tr;
+
+	AngleVectors(ent->client->v_angle, forward, right, NULL);
+	VectorSet(offset, 24, 8, ent->viewheight - 8);
+
+	G_ProjectSource(ent->s.origin, offset, forward, right, start);
+	VectorMA(start, 1000.f, forward, end);
+	
+	tr = gi.trace(start, NULL, NULL, end, ent, MASK_ALL);
+
+	if (tr.fraction < 1)
+	{
+		gi.WriteByte(svc_temp_entity);
+		gi.WriteByte(TE_BFG_LASER);
+		gi.WritePosition(tr.endpos);
+		gi.WritePosition(start);
+		gi.multicast(ent->s.origin, MULTICAST_PVS);
+		if (tr.ent->svflags & SVF_MONSTER && !Q_stricmp(tr.ent->enemy->classname, "player"))
+		{
+			edict_t* ents = NULL;
+			while ((ents = findradius(ents, tr.ent->s.origin, 1000)) != NULL)
+			{
+				if (ents == tr.ent)
+				{
+					continue;
+				}
+				if (ents->svflags & SVF_MONSTER && ents->enemy)
+				{
+					gi.dprintf("found something, %s\n", ents->classname);
+					tr.ent->enemy = ents;
+					break;
+				}
+			}
+		}
+	}
+
+	ent->client->pers.inventory[ent->client->ammo_index]--;
+	ent->client->ps.gunframe++;
+}
+
 // lottery spell (BFG)
 void saw_spell10(edict_t* ent)
 {
