@@ -1841,7 +1841,7 @@ static const gitem_t gameitemlist[] = {
 		"models/weapons/g_shotg/tris.md2", EF_ROTATE,
 		"models/weapons/v_shotg/tris.md2",
 		"w_shotgun",
-		"Temp Spell 2",// andrew: change name here, but also rebind
+		"SHANK SPELL",// andrew: change name here, but also rebind
 		0,
 		1,
 		"spell2", // andrew: what ammo it uses i guess, no idea where this is tho
@@ -2039,7 +2039,7 @@ static const gitem_t gameitemlist[] = {
 		"models/weapons/g_bfg/tris.md2", EF_ROTATE,
 		"models/weapons/v_bfg/tris.md2",
 		"w_bfg",
-		"Temp Spell 10",
+		"LOTTERY SPELL",
 		0,
 		1,
 		"spell10",

@@ -11,14 +11,14 @@
 	"a_bullets", // icon
 	"spell2", // ammo name, change and match!
 	3,
-	10, // default number of ammo, change!
+	1, // default number of ammo, change!
 	NULL,
 	IT_AMMO,
 	0,
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// will put costs here...
+	200, // will put costs here...
 },
 
 {
@@ -40,7 +40,7 @@
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	100	// cost
 },
 
 {
@@ -62,7 +62,7 @@
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	100	// cost
 },
 
 {
@@ -84,7 +84,7 @@
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	100	// cost
 },
 
 {
@@ -106,7 +106,7 @@
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	100	// cost
 },
 
 {
@@ -128,7 +128,7 @@
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	100	// cost
 },
 
 {
@@ -150,7 +150,7 @@
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	100	// cost
 },
 
 {
@@ -172,7 +172,7 @@
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	100	// cost
 },
 
 {
@@ -187,12 +187,12 @@
 	"a_bullets", // icon
 	"spell10",
 	3,
-	10, // default number of ammo
+	1, // default number of ammo
 	NULL,
 	IT_AMMO,
 	0,
 	NULL,
 	AMMO_BULLETS,
 	"",
-	0	// cost
+	1000	// cost
 },

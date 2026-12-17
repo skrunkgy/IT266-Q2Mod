@@ -1,4 +1,5 @@
 #include "saw.h"
+#include "texts.h"
 #include "../header/local.h"
 
 
@@ -33,22 +34,7 @@ void saw_help(edict_t* ent)
 	char string[1024];
 
 	Com_sprintf(string, sizeof(string),
-		"xv 0 yv 0 picn conback "
-		"xv 0 yv 0 cstring2 \"HELP SCREEN AND SHOP MENU!!!\" "
-		"yv 10 string \"In this gamemode, you shall whoop zombie\" "
-		"yv 20 string \"ass with SPELLS!!! There are 5 perks you \" "
-		"yv 30 string \"you can unlock by doing challenges. \" "
-		"yv 40 string \"Below are the items and cost: \" "
-		"yv 50 string \"\" "
-		"yv 70 string \"(2) Spell  2: \" "
-		"yv 80 string \"(3) Spell  3: \" "
-		"yv 90 string \"(4) Spell  4: \" "
-		"yv 100 string \"(5) Spell  5: \" "
-		"yv 110 string \"(6) Spell  6: \" "
-		"yv 120 string \"(7) Spell  7: \" "
-		"yv 130 string \"(8) Spell  8: \" "
-		"yv 140 string \"(9) Spell  9: \" "
-		"yv 150 string \"(0) Spell 10: \" "
+		SAW_HELP
 	);
 	gi.WriteByte(svc_layout);
 	gi.WriteString(string);

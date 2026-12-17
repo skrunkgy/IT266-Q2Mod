@@ -19,7 +19,16 @@ void saw_monster_die(edict_t* targ, edict_t* attacker);
 void saw_init();
 void saw_frame(edict_t* player);
 
-// spells.c
-void saw_spell1(edict_t *ent);
+// spells.c (just for compiler sake)
+void saw_spell1(edict_t* ent);
+void saw_spell2(edict_t* ent);
+void saw_spell3(edict_t* ent);
+void saw_spell4(edict_t* ent);
+void saw_spell6(edict_t* ent);
+void saw_spell6(edict_t* ent);
+void saw_spell7(edict_t* ent);
+void saw_spell8(edict_t* ent);
+void saw_spell9(edict_t* ent);
+void saw_spell10(edict_t* ent);
 
 #endif // SAW_HIJACK_H
