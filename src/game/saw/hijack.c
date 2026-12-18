@@ -92,8 +92,8 @@ qboolean saw_buy_spells(edict_t* ent, gitem_t* it)
 		G_FreeEdict(it_ent);
 	}
 
-	ent->client->points -= unlockshop ? 0 : it->price;
-	gi.dprintf("CHACHING!\n");
+	ent->client->points -= unlockshop ? 0 : ammo->price;
+	gi.dprintf("CHACHING!\n", ammo->price);
 
 	return true;
 }

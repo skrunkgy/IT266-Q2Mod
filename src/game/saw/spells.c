@@ -199,7 +199,6 @@ void suck(edict_t* ent)
 		}
 		if (r_ent->svflags & SVF_MONSTER)
 		{
-			gi.dprintf("find\n");
 			// suck.
 			vec3_t dir;
 			VectorSubtract(ent->s.origin, r_ent->s.origin, dir);
@@ -207,7 +206,7 @@ void suck(edict_t* ent)
 			float length = VectorNormalize(dir);
 			if (length == 0) length = 1;
 
-			VectorMA(r_ent->velocity, 10000.f / length, dir, r_ent->velocity);
+			VectorMA(r_ent->velocity, 40000.f / length, dir, r_ent->velocity);
 		}
 	}
 
