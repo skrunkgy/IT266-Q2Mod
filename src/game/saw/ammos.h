@@ -150,7 +150,7 @@
 	NULL,
 	AMMO_BULLETS,
 	"",
-	150	// cost
+	50	// cost
 },
 
 {

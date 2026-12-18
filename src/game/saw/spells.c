@@ -158,10 +158,10 @@ void saw_spell5(edict_t* ent)
 		gi.WritePosition(tr.endpos);
 		gi.WritePosition(start);
 		gi.multicast(ent->s.origin, MULTICAST_PVS);
-		if (tr.ent->svflags & SVF_MONSTER && !Q_stricmp(tr.ent->enemy->classname, "player"))
+		if (tr.ent->svflags & SVF_MONSTER && tr.ent->deadflag != DEAD_DEAD)
 		{
 			edict_t* ents = NULL;
-			while ((ents = findradius(ents, tr.ent->s.origin, 1000)) != NULL)
+			while ((ents = findradius(ents, tr.ent->s.origin, 1000.f)) != NULL)
 			{
 				if (ents == tr.ent)
 				{
